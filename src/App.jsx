@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 // Components & Views
-import NavigationDrawer from './components/NavigationDrawer';
+import AppFrame from './components/AppFrame';
 import LoginScreen from './views/LoginScreen';
 import ProductCatalog from './views/ProductCatalog';
 import PointOfSale from './views/PointOfSale';
@@ -28,15 +28,15 @@ const tabVariants = {
 
 // --- SAFE DATA INITIALIZERS ---
 const getInitialProfile = () => {
-    const saved = localStorage.getItem('M1x_UserProfile');
+    const saved = localStorage.getItem('mobile1xpos_UserProfile');
     const profile = saved ? JSON.parse(saved) : { userId: 'admin', password: 'admin', name: 'Administrator', email: '', phone: '+91-9644444661', address: '111, B.K Sindhi Colony, Main Square, Bhawarlia Main Road, Indore, Madhya Pradesh', gstNumber: '' };
     if (!profile.itemTypes) profile.itemTypes = ['Goods', 'Service'];
     if (!profile.subcategories) profile.subcategories = ['T-Shirts', 'Shirts', 'Jeans', 'Shoes', 'Electronics', 'Utilities'];
     return profile;
 };
 
-const getInitialTheme = () => localStorage.getItem('M1x_Theme') || 'default';
-const getInitialAuth = () => localStorage.getItem('M1x_Auth') === 'true';
+const getInitialTheme = () => { const t = localStorage.getItem('mobile1xpos_Theme'); return ['default', 'teal', 'midnight'].includes(t) ? t : 'default'; };
+const getInitialAuth = () => localStorage.getItem('mobile1xpos_Auth') === 'true';
 
 const fixBrokenCatalogImages = (catalogList) => {
     const replacements = {
@@ -68,7 +68,7 @@ const fixBrokenCatalogImages = (catalogList) => {
 };
 
 const getInitialCatalog = () => {
-    const saved = localStorage.getItem('M1x_Database');
+    const saved = localStorage.getItem('mobile1xpos_Database');
     let parsed = saved ? JSON.parse(saved) : [];
     const fixed = fixBrokenCatalogImages(parsed);
     return fixed.map(item => {
@@ -92,7 +92,7 @@ const getInitialCatalog = () => {
 };
 
 const getInitialSales = () => {
-    const saved = localStorage.getItem('M1x_Sales');
+    const saved = localStorage.getItem('mobile1xpos_Sales');
     let parsed = saved ? JSON.parse(saved) : [];
     return parsed.map(sale => ({
         ...sale, subtotal: Number(sale.subtotal) || 0, discountPercentage: Number(sale.discountPercentage) || 0, discountAmount: Number(sale.discountAmount) || 0, grandTotal: Number(sale.grandTotal) || 0,
@@ -101,27 +101,27 @@ const getInitialSales = () => {
 };
 
 const getInitialCustomers = () => {
-    const saved = localStorage.getItem('M1x_Customers');
+    const saved = localStorage.getItem('mobile1xpos_Customers');
     return saved ? JSON.parse(saved) : [];
 };
 
 const getInitialParties = () => {
-    const saved = localStorage.getItem('M1x_Parties');
+    const saved = localStorage.getItem('mobile1xpos_Parties');
     return saved ? JSON.parse(saved) : [];
 };
 
 const getInitialExpenses = () => {
-    const saved = localStorage.getItem('M1x_Expenses');
+    const saved = localStorage.getItem('mobile1xpos_Expenses');
     return saved ? JSON.parse(saved) : [];
 };
 
 const getInitialReferrers = () => {
-    const saved = localStorage.getItem('M1x_Referrers');
+    const saved = localStorage.getItem('mobile1xpos_Referrers');
     return saved ? JSON.parse(saved) : [];
 };
 
 const getInitialInvoiceSettings = () => {
-    const saved = localStorage.getItem('M1x_InvoiceSettings');
+    const saved = localStorage.getItem('mobile1xpos_InvoiceSettings');
     return saved ? JSON.parse(saved) : {
         paperSize: '80mm',
         fontFamily: 'monospace',
@@ -132,13 +132,13 @@ const getInitialInvoiceSettings = () => {
         headerMessage: 'Dealer Under Composition Scheme',
         footerMessage: 'Thank you for shopping with us!\nNo Exchange • No Refund',
         columns: { sno: true, item: true, variants: true, rate: true, qty: true, amount: true },
-        tableStyle: { borderWidth: 1, fontSize: 11, padding: 4 },
+        tableStyle: { borderWidth: 1, fontSize: 'var(--text-xs)', padding: 4 },
         customFields: []
     };
 };
 
 const getInitialLabelSettings = () => {
-    const saved = localStorage.getItem('M1x_LabelSettings');
+    const saved = localStorage.getItem('mobile1xpos_LabelSettings');
     return saved ? JSON.parse(saved) : {
         width: '2.5in',
         height: '1.5in',
@@ -146,7 +146,7 @@ const getInitialLabelSettings = () => {
         bg: '#ffffff',
         fontColor: '#000000',
         borderColor: '#000000',
-        headerText: 'M1x COLLECTION',
+        headerText: 'MOBILE1X POS',
         headerFontSize: '16px',
         headerFontWeight: 'bold',
         headerFontFamily: 'serif',
@@ -175,7 +175,6 @@ export default function App() {
     const [currentTheme, setCurrentTheme] = useState(getInitialTheme);
     const [isAuthenticated, setIsAuthenticated] = useState(getInitialAuth);
     const [currentTab, setCurrentTab] = useState('grid');
-    const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
     const [catalog, setCatalog] = useState(getInitialCatalog);
     const [salesLedger, setSalesLedger] = useState(getInitialSales);
@@ -189,28 +188,28 @@ export default function App() {
     // Theme Effect
     useEffect(() => {
         document.documentElement.setAttribute('data-theme', currentTheme);
-        localStorage.setItem('M1x_Theme', currentTheme);
+        localStorage.setItem('mobile1xpos_Theme', currentTheme);
     }, [currentTheme]);
 
     // Save Data Effect
     useEffect(() => {
         try {
-            localStorage.setItem('M1x_Database', JSON.stringify(catalog));
-            localStorage.setItem('M1x_Sales', JSON.stringify(salesLedger));
-            localStorage.setItem('M1x_UserProfile', JSON.stringify(userProfile));
-            localStorage.setItem('M1x_Referrers', JSON.stringify(referrers));
-            localStorage.setItem('M1x_Customers', JSON.stringify(customers));
-            localStorage.setItem('M1x_InvoiceSettings', JSON.stringify(invoiceSettings));
-            localStorage.setItem('M1x_Parties', JSON.stringify(parties));
-            localStorage.setItem('M1x_Expenses', JSON.stringify(expenses));
-            localStorage.setItem('M1x_LabelSettings', JSON.stringify(labelSettings));
+            localStorage.setItem('mobile1xpos_Database', JSON.stringify(catalog));
+            localStorage.setItem('mobile1xpos_Sales', JSON.stringify(salesLedger));
+            localStorage.setItem('mobile1xpos_UserProfile', JSON.stringify(userProfile));
+            localStorage.setItem('mobile1xpos_Referrers', JSON.stringify(referrers));
+            localStorage.setItem('mobile1xpos_Customers', JSON.stringify(customers));
+            localStorage.setItem('mobile1xpos_InvoiceSettings', JSON.stringify(invoiceSettings));
+            localStorage.setItem('mobile1xpos_Parties', JSON.stringify(parties));
+            localStorage.setItem('mobile1xpos_Expenses', JSON.stringify(expenses));
+            localStorage.setItem('mobile1xpos_LabelSettings', JSON.stringify(labelSettings));
         } catch (e) { if (e.name === 'QuotaExceededError') alert("ERROR: Local storage full!"); }
     }, [catalog, salesLedger, userProfile, referrers, customers, invoiceSettings, parties, expenses, labelSettings]);
 
     const confirmLogout = () => {
         if (window.confirm("Are you sure you want to log out?")) {
             setIsAuthenticated(false);
-            localStorage.removeItem('M1x_Auth');
+            localStorage.removeItem('mobile1xpos_Auth');
         }
     };
 
@@ -232,51 +231,9 @@ export default function App() {
     }
 
     return (
-        <div className="app-layout">
-            <NavigationDrawer 
-                isDrawerOpen={isDrawerOpen} 
-                setIsDrawerOpen={setIsDrawerOpen} 
-                currentTab={currentTab} 
-                setCurrentTab={setCurrentTab} 
-                confirmLogout={confirmLogout}
-            />
-
-            <div className="main-content container">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'var(--spacing-32)' }}>
-                    <div style={{ display: 'flex', alignItems: 'center' }}>
-                        <span className="material-icons menu-icon" onClick={() => setIsDrawerOpen(!isDrawerOpen)} style={{ cursor: 'pointer', marginRight: 'var(--spacing-16)' }}>menu</span>
-                        <h1 style={{ margin: 0 }}>M1x POS</h1>
-                    </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-16)' }}>
-                    <div className="profile-icon" onClick={() => setCurrentTab('profile')} title={`User Profile: ${userProfile.name}`} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-8)' }}>
-                        {userProfile.photoURL ? (
-                             <img 
-                                 src={userProfile.photoURL} 
-                                 alt="profile" 
-                                 style={{ 
-                                     width: '32px', 
-                                     height: '32px', 
-                                     borderRadius: '50%', 
-                                     objectFit: 'cover',
-                                     border: '2px solid var(--primary)'
-                                 }} 
-                                 onError={() => {
-                                     setUserProfile(prev => ({ ...prev, photoURL: '' }));
-                                 }}
-                             />
-                        ) : (
-                            <span className="material-icons" style={{ fontSize: '32px' }}>account_circle</span>
-                        )}
-                        <span style={{ fontSize: '0.875rem', fontWeight: '600', color: 'var(--on-surface)' }}>{userProfile.name}</span>
-                    </div>
-                    <div className="power-icon" onClick={confirmLogout} title="Logout">
-                        <span className="material-icons">power_settings_new</span>
-                    </div>
-                </div>
-            </div>
-            
+        <AppFrame currentTab={currentTab} setCurrentTab={setCurrentTab} userProfile={userProfile} confirmLogout={confirmLogout}>
             <AnimatePresence mode="wait">
-                <motion.div key={currentTab} variants={tabVariants} initial="initial" animate="animate" exit="exit">
+                <motion.div className="view-container" key={currentTab} variants={tabVariants} initial="initial" animate="animate" exit="exit">
                     {/* Routing Logic */}
                     {currentTab === 'grid' && <ProductCatalog catalog={catalog} labelSettings={labelSettings} setCurrentTab={setCurrentTab} />}
                     {currentTab === 'pos' && <PointOfSale catalog={catalog} setCatalog={setCatalog} salesLedger={salesLedger} setSalesLedger={setSalesLedger} customers={customers} setCustomers={setCustomers} referrers={referrers} userProfile={userProfile} invoiceSettings={invoiceSettings} parties={parties} setParties={setParties} />}
@@ -295,7 +252,6 @@ export default function App() {
                     {currentTab === 'ai-image-generator' && <AIImageGenerator />}
                 </motion.div>
             </AnimatePresence>
-            </div>
-        </div>
+        </AppFrame>
     );
 }

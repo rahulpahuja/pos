@@ -1,3 +1,4 @@
+import Icon from '../components/Icon';
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -243,7 +244,7 @@ export default function PointOfSale({ catalog, setCatalog, salesLedger, setSales
             headerMessage: invoiceSettings?.headerMessage || 'Dealer Under Composition Scheme',
             footerMessage: invoiceSettings?.footerMessage || 'Thank you for shopping!',
             columns: invoiceSettings?.columns || { sno: true, item: true, variants: true, rate: true, qty: true, amount: true },
-            tableStyle: invoiceSettings?.tableStyle || { borderWidth: 1, fontSize: 11, padding: 4 },
+            tableStyle: invoiceSettings?.tableStyle || { borderWidth: 1, fontSize: 'var(--text-xs)', padding: 4 },
             customFields: invoiceSettings?.customFields || []
         };
 
@@ -414,12 +415,12 @@ export default function PointOfSale({ catalog, setCatalog, salesLedger, setSales
             <div className="pos-main">
                 <div className="card" style={{ position: 'relative' }}>
                     <form onSubmit={handleScanSubmit} autoComplete="off">
-                        <label style={{ fontSize: '1.125rem', color: 'var(--success)', fontWeight: '600' }}>Scanner Input</label>
+                        <label style={{ fontSize: 'var(--text-lg)', color: 'var(--success)', fontWeight: '600' }}>Scanner Input</label>
                         <input ref={scannerInputRef} type="text" className="scanner-input" placeholder="Scan barcode or search..." value={scanInput} onChange={e => setScanInput(e.target.value)} onFocus={() => { if (scanSuggestions.length > 0) setShowSuggestions(true); }} onBlur={() => setTimeout(() => setShowSuggestions(false), 150)} style={{ position: 'relative', zIndex: 2 }} />
                         {showSuggestions && scanSuggestions.length > 0 && (
                             <div style={{ position: 'absolute', top: '70px', left: 0, right: 0, background: 'var(--surface-container-highest)', border: '1px solid var(--outline-variant)', borderRadius: 'var(--radius-md)', boxShadow: 'var(--shadow-lg)', zIndex: 10, maxHeight: '320px', overflowY: 'auto' }}>
                                 {scanSuggestions.map((s, idx) => (
-                                    <div key={s.barcode} onMouseDown={() => handleSuggestionClick(s)} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '10px', cursor: 'pointer', borderBottom: idx !== scanSuggestions.length - 1 ? '1px solid var(--outline-variant)' : 'none', background: 'var(--surface-container-lowest)' }}>
+                                    <div key={s.barcode} onMouseDown={() => handleSuggestionClick(s)} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-12)', padding: 'var(--spacing-12)', cursor: 'pointer', borderBottom: idx !== scanSuggestions.length - 1 ? '1px solid var(--outline-variant)' : 'none', background: 'var(--surface-container-lowest)' }}>
                                         {s.productImage ? (
                                             <img 
                                                 src={s.productImage} 
@@ -432,10 +433,10 @@ export default function PointOfSale({ catalog, setCatalog, salesLedger, setSales
                                             />
                                         ) : (<div style={{ width: '48px', height: '48px', background: '#f3f3f3', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>No Image</div>)}
                                         <div style={{ flex: 1 }}>
-                                            <div style={{ fontWeight: 600 }}>{s.brand ? `[${s.brand}] ` : ''}{s.productName}</div>
-                                            <div style={{ fontSize: '0.95em', color: '#888' }}>Color: {s.colorName} | Size: {s.size}</div>
+                                            <div style={{ fontWeight: '600' }}>{s.brand ? `[${s.brand}] ` : ''}{s.productName}</div>
+                                            <div style={{ fontSize: 'var(--text-sm)', color: '#888' }}>Color: {s.colorName} | Size: {s.size}</div>
                                         </div>
-                                        <div style={{ fontWeight: 700, color: 'var(--primary)' }}>₹{s.sellPrice}</div>
+                                        <div style={{ fontWeight: '700', color: 'var(--primary)' }}>₹{s.sellPrice}</div>
                                     </div>
                                 ))}
                             </div>
@@ -463,7 +464,7 @@ export default function PointOfSale({ catalog, setCatalog, salesLedger, setSales
                                                 <td>₹{item.sellPrice}</td>
                                                 <td><div className="qty-controls"><button className="qty-btn" onClick={() => updateQty(item.barcode, -1)}>-</button><span style={{ fontWeight: 'bold', width: '20px', textAlign: 'center' }}>{item.qty}</span><button className="qty-btn" onClick={() => updateQty(item.barcode, 1)}>+</button></div></td>
                                                 <td style={{ fontWeight: 'bold' }}>₹{(item.sellPrice * item.qty).toFixed(2)}</td>
-                                                <td><button className="btn-sm btn-delete" onClick={() => removeFromInvoice(item.barcode)}><span className="material-icons">delete</span></button></td>
+                                                <td><button className="btn-sm btn-delete" onClick={() => removeFromInvoice(item.barcode)}><Icon name="delete" className="material-icons"/></button></td>
                                             </motion.tr>
                                         );
                                     })
@@ -479,28 +480,28 @@ export default function PointOfSale({ catalog, setCatalog, salesLedger, setSales
                     <h3 style={{ marginTop: 0, color: 'var(--primary)' }}>Bill Summary</h3>
                     <div className="totals-row"><span>Subtotal:</span><span>₹{subtotal.toFixed(2)}</span></div>
                     <div style={{ marginTop: 'var(--spacing-16)', marginBottom: 'var(--spacing-16)' }}>
-                        <label style={{ fontSize: '0.875rem' }}>Discount (%)</label>
+                        <label style={{ fontSize: 'var(--text-sm)' }}>Discount (%)</label>
                         <input type="number" min="0" max="100" value={discountPercentage} onChange={(e) => setDiscountPercentage(e.target.value)} style={{ textAlign: 'right', marginTop: 'var(--spacing-4)' }} />
                     </div>
                     {discountPercentage > 0 && (<div className="totals-row" style={{ color: 'var(--success)' }}><span>Discount Amount:</span><span>-₹{discountAmount.toFixed(2)}</span></div>)}
                     {hasGstItems && (
                         <>
-                            <div className="totals-row" style={{ opacity: 0.8, fontSize: '0.9rem' }}><span>Taxable Value:</span><span>₹{totalTaxableValue.toFixed(2)}</span></div>
-                            <div className="totals-row" style={{ opacity: 0.8, fontSize: '0.9rem' }}><span>CGST:</span><span>₹{totalCgstAmount.toFixed(2)}</span></div>
-                            <div className="totals-row" style={{ opacity: 0.8, fontSize: '0.9rem' }}><span>SGST:</span><span>₹{totalSgstAmount.toFixed(2)}</span></div>
+                            <div className="totals-row" style={{ opacity: 0.8, fontSize: 'var(--text-sm)' }}><span>Taxable Value:</span><span>₹{totalTaxableValue.toFixed(2)}</span></div>
+                            <div className="totals-row" style={{ opacity: 0.8, fontSize: 'var(--text-sm)' }}><span>CGST:</span><span>₹{totalCgstAmount.toFixed(2)}</span></div>
+                            <div className="totals-row" style={{ opacity: 0.8, fontSize: 'var(--text-sm)' }}><span>SGST:</span><span>₹{totalSgstAmount.toFixed(2)}</span></div>
                         </>
                     )}
                     <div style={{ marginTop: 'var(--spacing-16)', marginBottom: 'var(--spacing-16)' }}>
-                        <label style={{ fontSize: '0.875rem' }}>Customer Name</label>
+                        <label style={{ fontSize: 'var(--text-sm)' }}>Customer Name</label>
                         <input type="text" value={customerName} onChange={(e) => setCustomerName(e.target.value)} placeholder="Optional" style={{ marginTop: 'var(--spacing-4)' }} />
                     </div>
                     <div style={{ marginTop: 'var(--spacing-16)', marginBottom: 'var(--spacing-16)' }}>
-                        <label style={{ fontSize: '0.875rem' }}>Customer Phone</label>
+                        <label style={{ fontSize: 'var(--text-sm)' }}>Customer Phone</label>
                         <input type="tel" value={customerPhone} onChange={(e) => setCustomerPhone(e.target.value)} placeholder="Optional" style={{ marginTop: 'var(--spacing-4)' }} />
                     </div>
 
                     <div style={{ marginTop: 'var(--spacing-16)', marginBottom: 'var(--spacing-16)' }}>
-                        <label style={{ fontSize: '0.875rem', fontWeight: '600' }}>Payment Mode</label>
+                        <label style={{ fontSize: 'var(--text-sm)', fontWeight: '600' }}>Payment Mode</label>
                         <select value={paymentType} onChange={(e) => { setPaymentType(e.target.value); if (e.target.value === 'full') setAmountPaid(''); }} style={{ marginTop: 'var(--spacing-4)' }}>
                             <option value="full">Full Payment (Paid)</option>
                             <option value="partial">Partial / Credit Payment</option>
@@ -510,7 +511,7 @@ export default function PointOfSale({ catalog, setCatalog, salesLedger, setSales
                     {paymentType === 'partial' && (
                         <>
                             <div style={{ marginTop: 'var(--spacing-16)', marginBottom: 'var(--spacing-16)' }}>
-                                <label style={{ fontSize: '0.875rem', color: 'var(--error)', fontWeight: '600' }}>Amount Paid (₹) *</label>
+                                <label style={{ fontSize: 'var(--text-sm)', color: 'var(--error)', fontWeight: '600' }}>Amount Paid (₹) *</label>
                                 <input type="number" min="0" max={grandTotal} value={amountPaid} onChange={(e) => setAmountPaid(e.target.value)} placeholder="Enter amount paid" style={{ textAlign: 'right', marginTop: 'var(--spacing-4)', border: '1px solid var(--error)' }} />
                             </div>
                             <div className="totals-row" style={{ color: 'var(--error)', fontWeight: '600', marginBottom: 'var(--spacing-16)' }}>
@@ -521,7 +522,7 @@ export default function PointOfSale({ catalog, setCatalog, salesLedger, setSales
                     )}
 
                     <div style={{ marginTop: 'var(--spacing-16)', marginBottom: 'var(--spacing-16)' }}>
-                        <label style={{ fontSize: '0.875rem' }}>Refer by</label>
+                        <label style={{ fontSize: 'var(--text-sm)' }}>Refer by</label>
                         <select value={selectedReferrer} onChange={(e) => setSelectedReferrer(e.target.value)} style={{ marginTop: 'var(--spacing-4)' }}>
                             <option value="">Select Referrer (Optional)</option>
                             {referrers.map((referrer, index) => (<option key={index} value={referrer.name}>{referrer.name}</option>))}
@@ -530,7 +531,7 @@ export default function PointOfSale({ catalog, setCatalog, salesLedger, setSales
                     <div className="totals-row grand-total"><span>Total:</span><span>₹{grandTotal.toFixed(2)}</span></div>
                 </div>
                 <button className="action-btn" style={{ backgroundColor: 'var(--success)', color: 'white', padding: 'var(--spacing-16)' }} onClick={completeSaleAndPrint}>
-                    <span className="material-icons">check_circle</span> Complete Sale & Print
+                    <Icon name="check_circle" className="material-icons"/> Complete Sale & Print
                 </button>
             </div>
         </div>

@@ -1,0 +1,103 @@
+/* Mobile1x POS brand tokens. Unlayered + raised specificity so they win over Astryx theme variables of the same name (e.g. --primary). */
+html:root:root,
+.theme-preview[data-theme="default"] {
+    /* Type scale (single source for all font sizes) */
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.25rem;
+    --text-2xl: 1.5rem;
+    --text-3xl: 2rem;
+    /* Icon sizes (mirror ICON_SIZES in brand.js) */
+    --icon-sm: 16px; --icon-md: 20px; --icon-lg: 24px; --icon-xl: 32px;
+    /* Semantic text / background / border tokens: use these in new styles */
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --text-brand: #1e3a8a;
+    --text-on-brand: #ffffff;
+    --bg-page: #f8fafc;
+    --bg-card: #ffffff;
+    --bg-subtle: #f1f5f9;
+    --bg-brand: #1e3a8a;
+    --border-default: #cbd5e1;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    --primary: #1e3a8a;
+    --primary-container: #2748b0;
+    --on-primary: #ffffff;
+    --on-primary-container: #e0e7ff;
+
+    --secondary: #475569;
+    --secondary-container: #e2e8f0;
+    --secondary-fixed: #e2e8f0;
+    --on-secondary: #ffffff;
+    --on-secondary-container: #0f172a;
+    --on-secondary-fixed: #0f172a;
+
+    --tertiary: #0f766e;
+    --tertiary-container: #14b8a6;
+    --on-tertiary: #ffffff;
+    --on-tertiary-container: #042f2e;
+
+    --surface: #f8fafc;
+    --surface-container-low: #f1f5f9;
+    --surface-container-lowest: #ffffff;
+    --surface-container-high: #e2e8f0;
+    --surface-container-highest: #e8eef5;
+    --surface-variant: #e0e7ff;
+    --surface-tint: #475569;
+
+    --on-surface: #0f172a;
+    --on-surface-variant: #475569;
+    --outline-variant: #cbd5e1;
+
+    --success: #15803d;
+    --success-container: #a6f5b3;
+    --error: #ba1a1a;
+    --error-container: #ffdad6;
+    --warning: #b45309;
+
+    /* Universal Base Spacing & Typography */
+    --spacing-4: 0.25rem;
+    --spacing-8: 0.5rem;
+    --spacing-12: 0.75rem;
+    --spacing-16: 1rem;
+    --spacing-20: 1.25rem;
+    --spacing-24: 1.5rem;
+    --spacing-32: 2rem;
+    --spacing-40: 2.5rem;
+
+    --radius-sm: 0.25rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    --radius-full: 9999px;
+
+    --font-display: 'Inter', system-ui, sans-serif;
+    --font-body: 'Inter', sans-serif;
+
+    --shadow-sm: 0 1px 2px 0 rgba(17, 29, 35, 0.06);
+    --shadow-md: 0 4px 6px -1px rgba(17, 29, 35, 0.06), 0 2px 4px -1px rgba(17, 29, 35, 0.03);
+    --shadow-lg: 0 10px 15px -3px rgba(17, 29, 35, 0.06), 0 4px 6px -2px rgba(17, 29, 35, 0.03);
+    --shadow-xl: 0 20px 25px -5px rgba(17, 29, 35, 0.06), 0 10px 10px -5px rgba(17, 29, 35, 0.03);
+}
+
+
+/* Typography lives in the legacy layer so Astryx components keep their own type styles */
+@layer legacy {
+/* One typography system: Inter everywhere, mono only for codes/barcodes */
+html:root:root, body { font-family: var(--font-body); }
+body { font-size: var(--text-base); line-height: 1.5; color: var(--text-primary); background: var(--bg-page); }
+button, input, select, textarea { font-family: inherit; font-size: var(--text-sm); }
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-display); font-weight: 600; line-height: 1.25; color: var(--on-surface); }
+h1 { font-size: var(--text-2xl); }
+h2 { font-size: var(--text-xl); }
+h3 { font-size: var(--text-lg); }
+h4, h5, h6 { font-size: var(--text-base); }
+label { font-size: var(--text-sm); font-weight: 500; }
+th { font-size: var(--text-sm); font-weight: 600; }
+td { font-size: var(--text-sm); }
+code, pre, kbd { font-family: var(--font-mono); }
+}

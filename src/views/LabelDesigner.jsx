@@ -1,3 +1,4 @@
+import Icon from '../components/Icon';
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import JsBarcode from 'jsbarcode';
@@ -7,11 +8,11 @@ export default function LabelDesigner({ labelSettings, setLabelSettings }) {
     const defaultSettings = {
         width: '2.5in',
         height: '1.5in',
-        padding: '10px',
+        padding: 'var(--spacing-12)',
         bg: '#ffffff',
         fontColor: '#000000',
         borderColor: '#000000',
-        headerText: 'M1x COLLECTION',
+        headerText: 'MOBILE1X POS',
         headerFontSize: '16px',
         headerFontWeight: 'bold',
         headerFontFamily: 'serif',
@@ -37,7 +38,7 @@ export default function LabelDesigner({ labelSettings, setLabelSettings }) {
     const [settings, setSettings] = useState(initialSettings);
     const [activeTab, setActiveTab] = useState('layout'); // layout, text, barcode, templates
     const [savedTemplates, setSavedTemplates] = useState(() => {
-        const saved = localStorage.getItem('M1x_LabelTemplates');
+        const saved = localStorage.getItem('mobile1xpos_LabelTemplates');
         return saved ? JSON.parse(saved) : [
             {
                 id: 'preset-standard',
@@ -51,8 +52,8 @@ export default function LabelDesigner({ labelSettings, setLabelSettings }) {
                     ...defaultSettings,
                     width: '2.0in',
                     height: '1.0in',
-                    padding: '6px',
-                    headerText: 'M1X POS',
+                    padding: 'var(--spacing-8)',
+                    headerText: 'MOBILE1X POS',
                     headerFontSize: '12px',
                     nameFontSize: '10px',
                     priceFontSize: '12px',
@@ -82,7 +83,7 @@ export default function LabelDesigner({ labelSettings, setLabelSettings }) {
     });
 
     useEffect(() => {
-        localStorage.setItem('M1x_LabelTemplates', JSON.stringify(savedTemplates));
+        localStorage.setItem('mobile1xpos_LabelTemplates', JSON.stringify(savedTemplates));
     }, [savedTemplates]);
 
     // Draw Barcode in Preview Canvas
@@ -95,7 +96,7 @@ export default function LabelDesigner({ labelSettings, setLabelSettings }) {
                     height: settings.barcodeHeight,
                     lineColor: settings.barcodeColor,
                     displayValue: settings.showBarcodeValue,
-                    fontSize: 10,
+                    fontSize: 'var(--text-xs)',
                     margin: 0,
                     background: 'transparent'
                 });
@@ -186,10 +187,10 @@ export default function LabelDesigner({ labelSettings, setLabelSettings }) {
             {/* LEFT INSPECTOR CONTAINER */}
             <div className="card" style={{ width: '400px', display: 'flex', flexDirection: 'column', padding: 0, overflow: 'hidden', flexShrink: 0 }}>
                 <div style={{ padding: 'var(--spacing-20)', borderBottom: '1px solid var(--outline-variant)', backgroundColor: 'var(--surface-container-low)' }}>
-                    <h2 style={{ margin: 0, fontSize: '1.25rem', color: 'var(--primary)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <span className="material-icons">label</span> Label Designer
+                    <h2 style={{ margin: 0, fontSize: 'var(--text-xl)', color: 'var(--primary)', display: 'flex', alignItems: 'center', gap: 'var(--spacing-8)' }}>
+                        <Icon name="label" className="material-icons"/> Label Designer
                     </h2>
-                    <p style={{ margin: '4px 0 0 0', fontSize: '0.85rem', color: 'var(--on-surface-variant)' }}>Customize parameters for product tags & stickers.</p>
+                    <p style={{ margin: 'var(--spacing-4) 0 0 0', fontSize: 'var(--text-sm)', color: 'var(--on-surface-variant)' }}>Customize parameters for product tags & stickers.</p>
                 </div>
 
                 <div style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>
@@ -207,7 +208,7 @@ export default function LabelDesigner({ labelSettings, setLabelSettings }) {
                                     color: activeTab === tab.id ? 'white' : 'var(--on-surface-variant)'
                                 }}
                             >
-                                <span className="material-icons" style={{ fontSize: '1.25rem', margin: 0 }}>{tab.icon}</span>
+                                <Icon name={tab.icon} className="material-icons" style={{ fontSize: 'var(--text-xl)', margin: 0 }}/>
                             </div>
                         ))}
                     </div>
@@ -225,9 +226,9 @@ export default function LabelDesigner({ labelSettings, setLabelSettings }) {
                                 {/* 1. LAYOUT & COLOR TAB */}
                                 {activeTab === 'layout' && (
                                     <div>
-                                        <h3 style={{ marginTop: 0, borderBottom: '2px solid var(--primary)', paddingBottom: '6px', display: 'inline-block', fontSize: '1rem' }}>Layout & Background</h3>
+                                        <h3 style={{ marginTop: 0, borderBottom: '2px solid var(--primary)', paddingBottom: 'var(--spacing-8)', display: 'inline-block', fontSize: 'var(--text-base)' }}>Layout & Background</h3>
                                         
-                                        <div className="form-group" style={{ marginTop: '16px' }}>
+                                        <div className="form-group" style={{ marginTop: 'var(--spacing-16)' }}>
                                             <label>Label Width (e.g. 2.5in or 60mm)</label>
                                             <input type="text" name="width" value={settings.width} onChange={handleChange} placeholder="2.5in" />
                                         </div>
@@ -242,29 +243,29 @@ export default function LabelDesigner({ labelSettings, setLabelSettings }) {
                                             <input type="text" name="padding" value={settings.padding} onChange={handleChange} placeholder="10px" />
                                         </div>
 
-                                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginTop: '16px' }}>
+                                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--spacing-12)', marginTop: 'var(--spacing-16)' }}>
                                             <div className="form-group">
                                                 <label>Background (BG)</label>
-                                                <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                                                <div style={{ display: 'flex', gap: 'var(--spacing-8)', alignItems: 'center' }}>
                                                     <input type="color" name="bg" value={settings.bg} onChange={handleChange} style={{ padding: 0, border: 'none', width: '32px', height: '32px', cursor: 'pointer' }} />
-                                                    <input type="text" name="bg" value={settings.bg} onChange={handleChange} style={{ flex: 1, fontSize: '0.85rem' }} />
+                                                    <input type="text" name="bg" value={settings.bg} onChange={handleChange} style={{ flex: 1, fontSize: 'var(--text-sm)' }} />
                                                 </div>
                                             </div>
                                             
                                             <div className="form-group">
                                                 <label>Text Color</label>
-                                                <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                                                <div style={{ display: 'flex', gap: 'var(--spacing-8)', alignItems: 'center' }}>
                                                     <input type="color" name="fontColor" value={settings.fontColor} onChange={handleChange} style={{ padding: 0, border: 'none', width: '32px', height: '32px', cursor: 'pointer' }} />
-                                                    <input type="text" name="fontColor" value={settings.fontColor} onChange={handleChange} style={{ flex: 1, fontSize: '0.85rem' }} />
+                                                    <input type="text" name="fontColor" value={settings.fontColor} onChange={handleChange} style={{ flex: 1, fontSize: 'var(--text-sm)' }} />
                                                 </div>
                                             </div>
                                         </div>
 
-                                        <div className="form-group" style={{ marginTop: '8px' }}>
+                                        <div className="form-group" style={{ marginTop: 'var(--spacing-8)' }}>
                                             <label>Borders Color</label>
-                                            <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                                            <div style={{ display: 'flex', gap: 'var(--spacing-8)', alignItems: 'center' }}>
                                                 <input type="color" name="borderColor" value={settings.borderColor} onChange={handleChange} style={{ padding: 0, border: 'none', width: '32px', height: '32px', cursor: 'pointer' }} />
-                                                <input type="text" name="borderColor" value={settings.borderColor} onChange={handleChange} style={{ flex: 1, fontSize: '0.85rem' }} />
+                                                <input type="text" name="borderColor" value={settings.borderColor} onChange={handleChange} style={{ flex: 1, fontSize: 'var(--text-sm)' }} />
                                             </div>
                                         </div>
                                     </div>
@@ -273,9 +274,9 @@ export default function LabelDesigner({ labelSettings, setLabelSettings }) {
                                 {/* 2. TEXT & FONTS TAB */}
                                 {activeTab === 'text' && (
                                     <div>
-                                        <h3 style={{ marginTop: 0, borderBottom: '2px solid var(--primary)', paddingBottom: '6px', display: 'inline-block', fontSize: '1rem' }}>Header & Typography</h3>
+                                        <h3 style={{ marginTop: 0, borderBottom: '2px solid var(--primary)', paddingBottom: 'var(--spacing-8)', display: 'inline-block', fontSize: 'var(--text-base)' }}>Header & Typography</h3>
                                         
-                                        <div className="form-group" style={{ marginTop: '16px' }}>
+                                        <div className="form-group" style={{ marginTop: 'var(--spacing-16)' }}>
                                             <label>Global Font Style</label>
                                             <select name="fontFamily" value={settings.fontFamily || 'Arial, sans-serif'} onChange={handleChange}>
                                                 <option value="Arial, sans-serif">Sans-Serif (Arial/Clean)</option>
@@ -296,7 +297,7 @@ export default function LabelDesigner({ labelSettings, setLabelSettings }) {
                                             <input type="text" name="headerText" value={settings.headerText} onChange={handleChange} />
                                         </div>
 
-                                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+                                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--spacing-12)' }}>
                                             <div className="form-group">
                                                 <label>Header Font Family</label>
                                                 <select name="headerFontFamily" value={settings.headerFontFamily} onChange={handleChange}>
@@ -311,7 +312,7 @@ export default function LabelDesigner({ labelSettings, setLabelSettings }) {
                                             </div>
                                         </div>
 
-                                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+                                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--spacing-12)' }}>
                                             <div className="form-group">
                                                 <label>Prod Name Size</label>
                                                 <input type="text" name="nameFontSize" value={settings.nameFontSize} onChange={handleChange} placeholder="12px" />
@@ -322,15 +323,15 @@ export default function LabelDesigner({ labelSettings, setLabelSettings }) {
                                             </div>
                                         </div>
 
-                                        <hr style={{ border: 'none', borderTop: '1px solid var(--outline-variant)', margin: '16px 0' }} />
+                                        <hr style={{ border: 'none', borderTop: '1px solid var(--outline-variant)', margin: 'var(--spacing-16) 0' }} />
 
-                                        <div className="form-group" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                                        <div className="form-group" style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-8)' }}>
                                             <input type="checkbox" id="showPrice" name="showPrice" checked={settings.showPrice} onChange={handleChange} />
                                             <label htmlFor="showPrice" style={{ cursor: 'pointer', margin: 0 }}>Show Price (MRP)</label>
                                         </div>
 
                                         {settings.showPrice && (
-                                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+                                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--spacing-12)' }}>
                                                 <div className="form-group">
                                                     <label>Price Prefix</label>
                                                     <input type="text" name="pricePrefix" value={settings.pricePrefix} onChange={handleChange} />
@@ -342,13 +343,13 @@ export default function LabelDesigner({ labelSettings, setLabelSettings }) {
                                             </div>
                                         )}
 
-                                        <div className="form-group" style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '12px' }}>
+                                        <div className="form-group" style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-8)', marginTop: 'var(--spacing-12)' }}>
                                             <input type="checkbox" id="showProductId" name="showProductId" checked={settings.showProductId} onChange={handleChange} />
                                             <label htmlFor="showProductId" style={{ cursor: 'pointer', margin: 0 }}>Show Product ID</label>
                                         </div>
 
                                         {settings.showProductId && (
-                                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+                                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--spacing-12)' }}>
                                                 <div className="form-group">
                                                     <label>ID Font Size</label>
                                                     <input type="text" name="idFontSize" value={settings.idFontSize} onChange={handleChange} />
@@ -360,7 +361,7 @@ export default function LabelDesigner({ labelSettings, setLabelSettings }) {
                                             </div>
                                         )}
                                         
-                                        <div className="form-group" style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '12px' }}>
+                                        <div className="form-group" style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-8)', marginTop: 'var(--spacing-12)' }}>
                                             <input type="checkbox" id="sizeBorder" name="sizeBorder" checked={settings.sizeBorder} onChange={handleChange} />
                                             <label htmlFor="sizeBorder" style={{ cursor: 'pointer', margin: 0 }}>Put border around sizes</label>
                                         </div>
@@ -370,15 +371,15 @@ export default function LabelDesigner({ labelSettings, setLabelSettings }) {
                                 {/* 3. BARCODE STYLE TAB */}
                                 {activeTab === 'barcode' && (
                                     <div>
-                                        <h3 style={{ marginTop: 0, borderBottom: '2px solid var(--primary)', paddingBottom: '6px', display: 'inline-block', fontSize: '1rem' }}>Barcode Settings</h3>
+                                        <h3 style={{ marginTop: 0, borderBottom: '2px solid var(--primary)', paddingBottom: 'var(--spacing-8)', display: 'inline-block', fontSize: 'var(--text-base)' }}>Barcode Settings</h3>
                                         
-                                        <div className="form-group" style={{ marginTop: '16px' }}>
+                                        <div className="form-group" style={{ marginTop: 'var(--spacing-16)' }}>
                                             <label>Barcode Height (px)</label>
                                             <input type="range" name="barcodeHeight" min="15" max="80" value={settings.barcodeHeight} onChange={handleChange} style={{ width: '100%' }} />
-                                            <span style={{ fontSize: '0.85rem', color: 'var(--on-surface-variant)', float: 'right' }}>{settings.barcodeHeight}px</span>
+                                            <span style={{ fontSize: 'var(--text-sm)', color: 'var(--on-surface-variant)', float: 'right' }}>{settings.barcodeHeight}px</span>
                                         </div>
 
-                                        <div className="form-group" style={{ marginTop: '12px' }}>
+                                        <div className="form-group" style={{ marginTop: 'var(--spacing-12)' }}>
                                             <label>Barcode Line Width (Multiplier)</label>
                                             <select name="barcodeWidth" value={settings.barcodeWidth} onChange={handleChange}>
                                                 <option value="1">1.0 (Thin)</option>
@@ -391,13 +392,13 @@ export default function LabelDesigner({ labelSettings, setLabelSettings }) {
 
                                         <div className="form-group">
                                             <label>Barcode Color</label>
-                                            <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                                            <div style={{ display: 'flex', gap: 'var(--spacing-8)', alignItems: 'center' }}>
                                                 <input type="color" name="barcodeColor" value={settings.barcodeColor} onChange={handleChange} style={{ padding: 0, border: 'none', width: '32px', height: '32px', cursor: 'pointer' }} />
-                                                <input type="text" name="barcodeColor" value={settings.barcodeColor} onChange={handleChange} style={{ flex: 1, fontSize: '0.85rem' }} />
+                                                <input type="text" name="barcodeColor" value={settings.barcodeColor} onChange={handleChange} style={{ flex: 1, fontSize: 'var(--text-sm)' }} />
                                             </div>
                                         </div>
 
-                                        <div className="form-group" style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '16px' }}>
+                                        <div className="form-group" style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-8)', marginTop: 'var(--spacing-16)' }}>
                                             <input type="checkbox" id="showBarcodeValue" name="showBarcodeValue" checked={settings.showBarcodeValue} onChange={handleChange} />
                                             <label htmlFor="showBarcodeValue" style={{ cursor: 'pointer', margin: 0 }}>Draw text ID directly on barcode image</label>
                                         </div>
@@ -407,9 +408,9 @@ export default function LabelDesigner({ labelSettings, setLabelSettings }) {
                                 {/* 4. PRESETS & TEMPLATES TAB */}
                                 {activeTab === 'templates' && (
                                     <div>
-                                        <h3 style={{ marginTop: 0, borderBottom: '2px solid var(--primary)', paddingBottom: '6px', display: 'inline-block', fontSize: '1rem' }}>Templates Presets</h3>
+                                        <h3 style={{ marginTop: 0, borderBottom: '2px solid var(--primary)', paddingBottom: 'var(--spacing-8)', display: 'inline-block', fontSize: 'var(--text-base)' }}>Templates Presets</h3>
                                         
-                                        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '16px' }}>
+                                        <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-12)', marginTop: 'var(--spacing-16)' }}>
                                             {savedTemplates.map(template => (
                                                 <div 
                                                     key={template.id}
@@ -418,7 +419,7 @@ export default function LabelDesigner({ labelSettings, setLabelSettings }) {
                                                         display: 'flex', 
                                                         justifyContent: 'space-between', 
                                                         alignItems: 'center', 
-                                                        padding: '12px', 
+                                                        padding: 'var(--spacing-12)', 
                                                         backgroundColor: 'var(--surface-container-high)', 
                                                         borderRadius: 'var(--radius-md)', 
                                                         border: '1px solid var(--outline-variant)',
@@ -428,14 +429,14 @@ export default function LabelDesigner({ labelSettings, setLabelSettings }) {
                                                     onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--surface-container-highest)'; }}
                                                     onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'var(--surface-container-high)'; }}
                                                 >
-                                                    <span style={{ fontWeight: 600, fontSize: '0.9rem', color: 'var(--on-surface)' }}>{template.name}</span>
-                                                    <div style={{ display: 'flex', gap: '6px' }}>
+                                                    <span style={{ fontWeight: '600', fontSize: 'var(--text-sm)', color: 'var(--on-surface)' }}>{template.name}</span>
+                                                    <div style={{ display: 'flex', gap: 'var(--spacing-8)' }}>
                                                         {!template.id.startsWith('preset-') && (
                                                             <button 
                                                                 onClick={(e) => deleteTemplate(template.id, e)}
-                                                                style={{ background: 'transparent', border: 'none', color: 'var(--error)', padding: '4px', cursor: 'pointer' }}
+                                                                style={{ background: 'transparent', border: 'none', color: 'var(--error)', padding: 'var(--spacing-4)', cursor: 'pointer' }}
                                                             >
-                                                                <span className="material-icons" style={{ fontSize: '18px' }}>delete</span>
+                                                                <Icon name="delete" className="material-icons" style={{ fontSize: 'var(--text-lg)' }}/>
                                                             </button>
                                                         )}
                                                     </div>
@@ -446,9 +447,9 @@ export default function LabelDesigner({ labelSettings, setLabelSettings }) {
                                         <button 
                                             onClick={handleTemplateSave}
                                             style={{ 
-                                                marginTop: '20px', 
+                                                marginTop: 'var(--spacing-20)', 
                                                 width: '100%', 
-                                                padding: '12px', 
+                                                padding: 'var(--spacing-12)', 
                                                 backgroundColor: 'transparent', 
                                                 color: 'var(--primary)', 
                                                 border: '1.5px dashed var(--primary)', 
@@ -458,10 +459,10 @@ export default function LabelDesigner({ labelSettings, setLabelSettings }) {
                                                 display: 'flex',
                                                 alignItems: 'center',
                                                 justifyContent: 'center',
-                                                gap: '8px'
+                                                gap: 'var(--spacing-8)'
                                             }}
                                         >
-                                            <span className="material-icons">bookmark_add</span> Save Current Layout
+                                            <Icon name="bookmark_add" className="material-icons"/> Save Current Layout
                                         </button>
                                     </div>
                                 )}
@@ -471,13 +472,13 @@ export default function LabelDesigner({ labelSettings, setLabelSettings }) {
                 </div>
 
                 {/* Footer buttons */}
-                <div style={{ padding: 'var(--spacing-16)', borderTop: '1px solid var(--outline-variant)', backgroundColor: 'var(--surface-container-low)', display: 'flex', gap: '10px' }}>
+                <div style={{ padding: 'var(--spacing-16)', borderTop: '1px solid var(--outline-variant)', backgroundColor: 'var(--surface-container-low)', display: 'flex', gap: 'var(--spacing-12)' }}>
                     <button 
                         onClick={handleSaveDefault}
                         className="action-btn"
-                        style={{ flex: 1, backgroundColor: 'var(--primary)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}
+                        style={{ flex: 1, backgroundColor: 'var(--primary)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 'var(--spacing-8)' }}
                     >
-                        <span className="material-icons" style={{ fontSize: '18px' }}>save</span> Save Default
+                        <Icon name="save" className="material-icons" style={{ fontSize: 'var(--text-lg)' }}/> Save Default
                     </button>
                 </div>
             </div>
@@ -486,7 +487,7 @@ export default function LabelDesigner({ labelSettings, setLabelSettings }) {
             <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 'var(--spacing-16)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <h3 style={{ margin: 0 }}>Interactive Print Preview</h3>
-                    <span style={{ fontSize: '0.85rem', color: 'var(--on-surface-variant)', fontStyle: 'italic' }}>
+                    <span style={{ fontSize: 'var(--text-sm)', color: 'var(--on-surface-variant)', fontStyle: 'italic' }}>
                         Physical Dimensions: {settings.width} × {settings.height}
                     </span>
                 </div>
@@ -500,7 +501,7 @@ export default function LabelDesigner({ labelSettings, setLabelSettings }) {
                         backgroundColor: 'var(--surface-container-high)', 
                         borderRadius: 'var(--radius-lg)', 
                         border: '1px dashed var(--outline-variant)',
-                        padding: '32px',
+                        padding: 'var(--spacing-32)',
                         overflow: 'auto'
                     }}
                 >
@@ -535,7 +536,7 @@ export default function LabelDesigner({ labelSettings, setLabelSettings }) {
                                 fontWeight: settings.headerFontWeight,
                                 borderBottom: `1px solid ${settings.borderColor}`,
                                 paddingBottom: '3px',
-                                marginBottom: '4px',
+                                marginBottom: 'var(--spacing-4)',
                                 width: '100%',
                                 overflow: 'hidden',
                                 whiteSpace: 'nowrap',
@@ -563,7 +564,7 @@ export default function LabelDesigner({ labelSettings, setLabelSettings }) {
                         </div>
 
                         {/* Size Badge & Price */}
-                        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '10px', margin: '4px 0', flexShrink: 0 }}>
+                        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 'var(--spacing-12)', margin: 'var(--spacing-4) 0', flexShrink: 0 }}>
                             <div 
                                 style={{ 
                                     fontSize: settings.sizeFontSize, 
@@ -590,7 +591,7 @@ export default function LabelDesigner({ labelSettings, setLabelSettings }) {
                                 <div 
                                     style={{ 
                                         fontSize: settings.idFontSize, 
-                                        fontFamily: 'monospace', 
+                                        fontFamily: 'var(--font-mono)', 
                                         letterSpacing: settings.idLetterSpacing,
                                         marginTop: '2px',
                                         textTransform: 'uppercase'
@@ -604,8 +605,8 @@ export default function LabelDesigner({ labelSettings, setLabelSettings }) {
                 </div>
 
                 <div className="card" style={{ padding: 'var(--spacing-16) var(--spacing-20)' }}>
-                    <p style={{ margin: 0, fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--on-surface-variant)' }}>
-                        <span className="material-icons" style={{ color: 'var(--primary)' }}>info</span>
+                    <p style={{ margin: 0, fontSize: 'var(--text-sm)', display: 'flex', alignItems: 'center', gap: 'var(--spacing-8)', color: 'var(--on-surface-variant)' }}>
+                        <Icon name="info" className="material-icons" style={{ color: 'var(--primary)' }}/>
                         <span>When printing from the <strong>Product Catalog</strong>, the system will apply these exact visual styles, dimensions, and layout configurations.</span>
                     </p>
                 </div>

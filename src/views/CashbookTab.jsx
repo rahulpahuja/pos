@@ -1,3 +1,4 @@
+import Icon from '../components/Icon';
 import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -165,32 +166,32 @@ export default function CashbookTab({ expenses, setExpenses, salesLedger, partie
             {/* Cashbook Stats Cards */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 'var(--spacing-16)' }}>
                 <div style={{ backgroundColor: 'var(--surface-container-low)', padding: 'var(--spacing-16)', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-sm)', borderLeft: '4px solid var(--success)' }}>
-                    <h4 style={{ margin: 0, fontSize: '0.875rem', color: 'var(--on-surface-variant)', fontWeight: '500' }}>Total Inflows (Cash In)</h4>
-                    <h2 style={{ margin: 'var(--spacing-4) 0 0 0', color: 'var(--success)', fontSize: '1.75rem', fontWeight: '700' }}>₹{stats.inflow.toFixed(2)}</h2>
+                    <h4 style={{ margin: 0, fontSize: 'var(--text-sm)', color: 'var(--on-surface-variant)', fontWeight: '500' }}>Total Inflows (Cash In)</h4>
+                    <h2 style={{ margin: 'var(--spacing-4) 0 0 0', color: 'var(--success)', fontSize: 'var(--text-2xl)', fontWeight: '700' }}>₹{stats.inflow.toFixed(2)}</h2>
                 </div>
                 <div style={{ backgroundColor: 'var(--surface-container-low)', padding: 'var(--spacing-16)', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-sm)', borderLeft: '4px solid var(--error)' }}>
-                    <h4 style={{ margin: 0, fontSize: '0.875rem', color: 'var(--on-surface-variant)', fontWeight: '500' }}>Total Outflows (Expenses)</h4>
-                    <h2 style={{ margin: 'var(--spacing-4) 0 0 0', color: 'var(--error)', fontSize: '1.75rem', fontWeight: '700' }}>₹{stats.outflow.toFixed(2)}</h2>
+                    <h4 style={{ margin: 0, fontSize: 'var(--text-sm)', color: 'var(--on-surface-variant)', fontWeight: '500' }}>Total Outflows (Expenses)</h4>
+                    <h2 style={{ margin: 'var(--spacing-4) 0 0 0', color: 'var(--error)', fontSize: 'var(--text-2xl)', fontWeight: '700' }}>₹{stats.outflow.toFixed(2)}</h2>
                 </div>
                 <div style={{ backgroundColor: 'var(--surface-container-low)', padding: 'var(--spacing-16)', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-sm)', borderLeft: `4px solid ${stats.balance >= 0 ? 'var(--primary)' : 'var(--error)'}` }}>
-                    <h4 style={{ margin: 0, fontSize: '0.875rem', color: 'var(--on-surface-variant)', fontWeight: '500' }}>Net Cashbook Balance</h4>
-                    <h2 style={{ margin: 'var(--spacing-4) 0 0 0', color: stats.balance >= 0 ? 'var(--primary)' : 'var(--error)', fontSize: '1.75rem', fontWeight: '700' }}>₹{stats.balance.toFixed(2)}</h2>
+                    <h4 style={{ margin: 0, fontSize: 'var(--text-sm)', color: 'var(--on-surface-variant)', fontWeight: '500' }}>Net Cashbook Balance</h4>
+                    <h2 style={{ margin: 'var(--spacing-4) 0 0 0', color: stats.balance >= 0 ? 'var(--primary)' : 'var(--error)', fontSize: 'var(--text-2xl)', fontWeight: '700' }}>₹{stats.balance.toFixed(2)}</h2>
                 </div>
             </div>
 
             {/* Split Account Balances */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 'var(--spacing-16)', backgroundColor: 'var(--surface-container-highest)', padding: 'var(--spacing-16)', borderRadius: 'var(--radius-lg)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0 var(--spacing-8)' }}>
-                    <span style={{ fontSize: '0.9rem', color: 'var(--on-surface-variant)', display: 'flex', alignItems: 'center', gap: '4px' }}><span className="material-icons" style={{ fontSize: '18px' }}>payments</span> Cash Balance:</span>
-                    <strong style={{ fontSize: '1.1rem', color: stats.cashBalance >= 0 ? 'var(--on-surface)' : 'var(--error)' }}>₹{stats.cashBalance.toFixed(2)}</strong>
+                    <span style={{ fontSize: 'var(--text-sm)', color: 'var(--on-surface-variant)', display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}><Icon name="payments" className="material-icons" style={{ fontSize: 'var(--text-lg)' }}/> Cash Balance:</span>
+                    <strong style={{ fontSize: 'var(--text-lg)', color: stats.cashBalance >= 0 ? 'var(--on-surface)' : 'var(--error)' }}>₹{stats.cashBalance.toFixed(2)}</strong>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0 var(--spacing-8)', borderLeft: '1px solid var(--outline-variant)' }}>
-                    <span style={{ fontSize: '0.9rem', color: 'var(--on-surface-variant)', display: 'flex', alignItems: 'center', gap: '4px' }}><span className="material-icons" style={{ fontSize: '18px' }}>qr_code_2</span> UPI Balance:</span>
-                    <strong style={{ fontSize: '1.1rem', color: stats.upiBalance >= 0 ? 'var(--on-surface)' : 'var(--error)' }}>₹{stats.upiBalance.toFixed(2)}</strong>
+                    <span style={{ fontSize: 'var(--text-sm)', color: 'var(--on-surface-variant)', display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}><Icon name="qr_code_2" className="material-icons" style={{ fontSize: 'var(--text-lg)' }}/> UPI Balance:</span>
+                    <strong style={{ fontSize: 'var(--text-lg)', color: stats.upiBalance >= 0 ? 'var(--on-surface)' : 'var(--error)' }}>₹{stats.upiBalance.toFixed(2)}</strong>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0 var(--spacing-8)', borderLeft: '1px solid var(--outline-variant)' }}>
-                    <span style={{ fontSize: '0.9rem', color: 'var(--on-surface-variant)', display: 'flex', alignItems: 'center', gap: '4px' }}><span className="material-icons" style={{ fontSize: '18px' }}>account_balance</span> Bank / Card:</span>
-                    <strong style={{ fontSize: '1.1rem', color: stats.bankBalance >= 0 ? 'var(--on-surface)' : 'var(--error)' }}>₹{stats.bankBalance.toFixed(2)}</strong>
+                    <span style={{ fontSize: 'var(--text-sm)', color: 'var(--on-surface-variant)', display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}><Icon name="account_balance" className="material-icons" style={{ fontSize: 'var(--text-lg)' }}/> Bank / Card:</span>
+                    <strong style={{ fontSize: 'var(--text-lg)', color: stats.bankBalance >= 0 ? 'var(--on-surface)' : 'var(--error)' }}>₹{stats.bankBalance.toFixed(2)}</strong>
                 </div>
             </div>
 
@@ -200,17 +201,17 @@ export default function CashbookTab({ expenses, setExpenses, salesLedger, partie
                     <button 
                         className={`view-btn ${viewMode === 'ledger' ? 'active' : ''}`} 
                         onClick={() => setViewMode('ledger')}
-                        style={{ margin: 0, padding: 'var(--spacing-8) var(--spacing-16)', backgroundColor: viewMode === 'ledger' ? 'var(--primary)' : 'var(--surface-container-high)', color: viewMode === 'ledger' ? 'white' : 'var(--on-surface)', border: 'none', borderRadius: 'var(--radius-md)', cursor: 'pointer', fontWeight: 600 }}
+                        style={{ margin: 0, padding: 'var(--spacing-8) var(--spacing-16)', backgroundColor: viewMode === 'ledger' ? 'var(--primary)' : 'var(--surface-container-high)', color: viewMode === 'ledger' ? 'white' : 'var(--on-surface)', border: 'none', borderRadius: 'var(--radius-md)', cursor: 'pointer', fontWeight: '600' }}
                     >
-                        <span className="material-icons" style={{ fontSize: '18px', verticalAlign: 'middle', marginRight: '6px' }}>menu_book</span>
+                        <Icon name="menu_book" className="material-icons" style={{ fontSize: 'var(--text-lg)', verticalAlign: 'middle', marginRight: 'var(--spacing-8)' }}/>
                         Ledger View
                     </button>
                     <button 
                         className={`view-btn ${viewMode === 'add_expense' ? 'active' : ''}`} 
                         onClick={() => setViewMode('add_expense')}
-                        style={{ margin: 0, padding: 'var(--spacing-8) var(--spacing-16)', backgroundColor: viewMode === 'add_expense' ? 'var(--primary)' : 'var(--surface-container-high)', color: viewMode === 'add_expense' ? 'white' : 'var(--on-surface)', border: 'none', borderRadius: 'var(--radius-md)', cursor: 'pointer', fontWeight: 600 }}
+                        style={{ margin: 0, padding: 'var(--spacing-8) var(--spacing-16)', backgroundColor: viewMode === 'add_expense' ? 'var(--primary)' : 'var(--surface-container-high)', color: viewMode === 'add_expense' ? 'white' : 'var(--on-surface)', border: 'none', borderRadius: 'var(--radius-md)', cursor: 'pointer', fontWeight: '600' }}
                     >
-                        <span className="material-icons" style={{ fontSize: '18px', verticalAlign: 'middle', marginRight: '6px' }}>add_circle</span>
+                        <Icon name="add_circle" className="material-icons" style={{ fontSize: 'var(--text-lg)', verticalAlign: 'middle', marginRight: 'var(--spacing-8)' }}/>
                         Add Income/Expense
                     </button>
                 </div>
@@ -221,7 +222,7 @@ export default function CashbookTab({ expenses, setExpenses, salesLedger, partie
                         <select 
                             value={filterMode} 
                             onChange={(e) => setFilterMode(e.target.value)}
-                            style={{ padding: 'var(--spacing-8)', width: 'auto', fontSize: '0.875rem' }}
+                            style={{ padding: 'var(--spacing-8)', width: 'auto', fontSize: 'var(--text-sm)' }}
                         >
                             <option value="all">All Cashflow</option>
                             <option value="inflow">Inflows (Cash In)</option>
@@ -232,7 +233,7 @@ export default function CashbookTab({ expenses, setExpenses, salesLedger, partie
                         <select 
                             value={filterCategory} 
                             onChange={(e) => setFilterCategory(e.target.value)}
-                            style={{ padding: 'var(--spacing-8)', width: 'auto', fontSize: '0.875rem' }}
+                            style={{ padding: 'var(--spacing-8)', width: 'auto', fontSize: 'var(--text-sm)' }}
                         >
                             <option value="all">All Categories</option>
                             {uniqueCategories.map(cat => <option key={cat} value={cat}>{cat}</option>)}
@@ -277,7 +278,7 @@ export default function CashbookTab({ expenses, setExpenses, salesLedger, partie
                                             const isManual = entry.id.startsWith('EXP-');
                                             return (
                                                 <tr key={entry.id}>
-                                                    <td style={{ fontSize: '0.85rem', color: 'var(--on-surface-variant)' }}>
+                                                    <td style={{ fontSize: 'var(--text-sm)', color: 'var(--on-surface-variant)' }}>
                                                         {new Date(entry.date).toLocaleDateString('en-IN')} <br/>
                                                         <small>{new Date(entry.date).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}</small>
                                                     </td>
@@ -285,15 +286,15 @@ export default function CashbookTab({ expenses, setExpenses, salesLedger, partie
                                                         {entry.particulars}
                                                     </td>
                                                     <td>
-                                                        <span style={{ fontSize: '0.75rem', fontWeight: 'bold', padding: '4px 8px', borderRadius: '4px', textTransform: 'uppercase', backgroundColor: isInflow ? 'var(--success-container)' : 'var(--error-container)', color: isInflow ? 'var(--success)' : 'var(--error)' }}>
+                                                        <span style={{ fontSize: 'var(--text-xs)', fontWeight: 'bold', padding: 'var(--spacing-4) var(--spacing-8)', borderRadius: '4px', textTransform: 'uppercase', backgroundColor: isInflow ? 'var(--success-container)' : 'var(--error-container)', color: isInflow ? 'var(--success)' : 'var(--error)' }}>
                                                             {entry.category}
                                                         </span>
                                                     </td>
-                                                    <td style={{ fontSize: '0.875rem' }}>{entry.mode}</td>
-                                                    <td style={{ textAlign: 'right', fontWeight: '700', color: 'var(--success)', fontSize: '1rem' }}>
+                                                    <td style={{ fontSize: 'var(--text-sm)' }}>{entry.mode}</td>
+                                                    <td style={{ textAlign: 'right', fontWeight: '700', color: 'var(--success)', fontSize: 'var(--text-base)' }}>
                                                         {isInflow ? `₹${entry.amount.toFixed(2)}` : '-'}
                                                     </td>
-                                                    <td style={{ textAlign: 'right', fontWeight: '700', color: 'var(--error)', fontSize: '1rem' }}>
+                                                    <td style={{ textAlign: 'right', fontWeight: '700', color: 'var(--error)', fontSize: 'var(--text-base)' }}>
                                                         {!isInflow ? `₹${entry.amount.toFixed(2)}` : '-'}
                                                     </td>
                                                     <td style={{ textAlign: 'center' }}>
@@ -307,10 +308,10 @@ export default function CashbookTab({ expenses, setExpenses, salesLedger, partie
                                                                 }}
                                                                 title="Delete transaction"
                                                             >
-                                                                <span className="material-icons" style={{ fontSize: '16px' }}>delete</span>
+                                                                <Icon name="delete" className="material-icons" style={{ fontSize: 'var(--text-base)' }}/>
                                                             </button>
                                                         ) : (
-                                                            <span style={{ color: 'var(--on-surface-variant)', fontSize: '0.75rem', fontStyle: 'italic' }}>Auto</span>
+                                                            <span style={{ color: 'var(--on-surface-variant)', fontSize: 'var(--text-xs)', fontStyle: 'italic' }}>Auto</span>
                                                         )}
                                                     </td>
                                                 </tr>
@@ -330,29 +331,29 @@ export default function CashbookTab({ expenses, setExpenses, salesLedger, partie
                         exit={{ opacity: 0, y: -10 }}
                         style={{ maxWidth: '600px', backgroundColor: 'var(--surface-container-low)', padding: 'var(--spacing-24)', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-md)', margin: '0 auto' }}
                     >
-                        <h3 style={{ color: 'var(--primary)', marginTop: 0, marginBottom: 'var(--spacing-20)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                            <span className="material-icons">post_add</span>Record Cashbook Entry
+                        <h3 style={{ color: 'var(--primary)', marginTop: 0, marginBottom: 'var(--spacing-20)', display: 'flex', alignItems: 'center', gap: 'var(--spacing-8)' }}>
+                            <Icon name="post_add" className="material-icons"/>Record Cashbook Entry
                         </h3>
 
                         <form onSubmit={handleAddTransaction} style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-16)' }}>
                             {/* Inflow vs Outflow Selector */}
                             <div>
-                                <label style={{ fontWeight: '600', display: 'block', marginBottom: '8px' }}>Transaction Flow Type</label>
+                                <label style={{ fontWeight: '600', display: 'block', marginBottom: 'var(--spacing-8)' }}>Transaction Flow Type</label>
                                 <div style={{ display: 'flex', gap: 'var(--spacing-12)' }}>
                                     <button 
                                         type="button" 
                                         onClick={() => setNewTransaction(prev => ({ ...prev, type: 'outflow', category: 'Utilities' }))}
-                                        style={{ flex: 1, padding: 'var(--spacing-12)', border: '2px solid var(--outline-variant)', borderRadius: 'var(--radius-md)', cursor: 'pointer', fontWeight: 'bold', fontSize: '0.95rem', backgroundColor: newTransaction.type === 'outflow' ? 'var(--error-container)' : 'transparent', color: newTransaction.type === 'outflow' ? 'var(--error)' : 'var(--on-surface-variant)', borderColor: newTransaction.type === 'outflow' ? 'var(--error)' : 'var(--outline-variant)' }}
+                                        style={{ flex: 1, padding: 'var(--spacing-12)', border: '2px solid var(--outline-variant)', borderRadius: 'var(--radius-md)', cursor: 'pointer', fontWeight: 'bold', fontSize: 'var(--text-sm)', backgroundColor: newTransaction.type === 'outflow' ? 'var(--error-container)' : 'transparent', color: newTransaction.type === 'outflow' ? 'var(--error)' : 'var(--on-surface-variant)', borderColor: newTransaction.type === 'outflow' ? 'var(--error)' : 'var(--outline-variant)' }}
                                     >
-                                        <span className="material-icons" style={{ fontSize: '18px', verticalAlign: 'middle', marginRight: '6px' }}>trending_down</span>
+                                        <Icon name="trending_down" className="material-icons" style={{ fontSize: 'var(--text-lg)', verticalAlign: 'middle', marginRight: 'var(--spacing-8)' }}/>
                                         Expense (Cash Out)
                                     </button>
                                     <button 
                                         type="button" 
                                         onClick={() => setNewTransaction(prev => ({ ...prev, type: 'inflow', category: 'Side Income' }))}
-                                        style={{ flex: 1, padding: 'var(--spacing-12)', border: '2px solid var(--outline-variant)', borderRadius: 'var(--radius-md)', cursor: 'pointer', fontWeight: 'bold', fontSize: '0.95rem', backgroundColor: newTransaction.type === 'inflow' ? 'var(--success-container)' : 'transparent', color: newTransaction.type === 'inflow' ? 'var(--success)' : 'var(--on-surface-variant)', borderColor: newTransaction.type === 'inflow' ? 'var(--success)' : 'var(--outline-variant)' }}
+                                        style={{ flex: 1, padding: 'var(--spacing-12)', border: '2px solid var(--outline-variant)', borderRadius: 'var(--radius-md)', cursor: 'pointer', fontWeight: 'bold', fontSize: 'var(--text-sm)', backgroundColor: newTransaction.type === 'inflow' ? 'var(--success-container)' : 'transparent', color: newTransaction.type === 'inflow' ? 'var(--success)' : 'var(--on-surface-variant)', borderColor: newTransaction.type === 'inflow' ? 'var(--success)' : 'var(--outline-variant)' }}
                                     >
-                                        <span className="material-icons" style={{ fontSize: '18px', verticalAlign: 'middle', marginRight: '6px' }}>trending_up</span>
+                                        <Icon name="trending_up" className="material-icons" style={{ fontSize: 'var(--text-lg)', verticalAlign: 'middle', marginRight: 'var(--spacing-8)' }}/>
                                         Other Income (Cash In)
                                     </button>
                                 </div>
@@ -367,7 +368,7 @@ export default function CashbookTab({ expenses, setExpenses, salesLedger, partie
                                     onChange={(e) => setNewTransaction(prev => ({ ...prev, amount: e.target.value }))}
                                     placeholder="Enter transaction value"
                                     required 
-                                    style={{ fontSize: '1.1rem', fontWeight: '600' }}
+                                    style={{ fontSize: 'var(--text-lg)', fontWeight: '600' }}
                                 />
                             </div>
 

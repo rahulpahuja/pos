@@ -1,7 +1,12 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
-import './index.css';
+import './layers.css';
+import './styles.css';
+import './brand.css';
+import './themes.css';
+import { Theme } from '@astryxdesign/core/theme';
+import { mobile1xTheme } from './theme';
 
 class ErrorBoundary extends React.Component {
     constructor(props) {
@@ -27,8 +32,19 @@ class ErrorBoundary extends React.Component {
     }
 }
 
+const readMode = () => (document.documentElement.dataset.theme === 'midnight' ? 'dark' : 'light');
+function ThemedApp() {
+    const [mode, setMode] = React.useState(readMode);
+    React.useEffect(() => {
+        const mo = new MutationObserver(() => setMode(readMode()));
+        mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+        return () => mo.disconnect();
+    }, []);
+    return <Theme theme={mobile1xTheme} mode={mode}><App /></Theme>;
+}
+
 ReactDOM.createRoot(document.getElementById('root')).render(
     <ErrorBoundary>
-        <App />
+        <ThemedApp />
     </ErrorBoundary>
 );

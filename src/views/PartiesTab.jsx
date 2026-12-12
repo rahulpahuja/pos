@@ -1,3 +1,4 @@
+import Icon from '../components/Icon';
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -142,16 +143,16 @@ export default function PartiesTab({ parties, setParties, salesLedger }) {
             {!selectedPartyId && (
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 'var(--spacing-16)' }}>
                     <div style={{ backgroundColor: 'var(--surface-container-low)', padding: 'var(--spacing-16) var(--spacing-20)', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-sm)', borderLeft: '4px solid var(--primary)' }}>
-                        <h4 style={{ margin: 0, fontSize: '0.875rem', color: 'var(--on-surface-variant)', fontWeight: '500' }}>Total Parties</h4>
-                        <h2 style={{ margin: 'var(--spacing-4) 0 0 0', color: 'var(--primary)', fontSize: '2rem', fontWeight: '700' }}>{parties.length}</h2>
+                        <h4 style={{ margin: 0, fontSize: 'var(--text-sm)', color: 'var(--on-surface-variant)', fontWeight: '500' }}>Total Parties</h4>
+                        <h2 style={{ margin: 'var(--spacing-4) 0 0 0', color: 'var(--primary)', fontSize: 'var(--text-3xl)', fontWeight: '700' }}>{parties.length}</h2>
                     </div>
                     <div style={{ backgroundColor: 'var(--surface-container-low)', padding: 'var(--spacing-16) var(--spacing-20)', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-sm)', borderLeft: '4px solid var(--error)' }}>
-                        <h4 style={{ margin: 0, fontSize: '0.875rem', color: 'var(--on-surface-variant)', fontWeight: '500' }}>Total Outstanding Receivables</h4>
-                        <h2 style={{ margin: 'var(--spacing-4) 0 0 0', color: 'var(--error)', fontSize: '2rem', fontWeight: '700' }}>₹{totalReceivables.toFixed(2)}</h2>
+                        <h4 style={{ margin: 0, fontSize: 'var(--text-sm)', color: 'var(--on-surface-variant)', fontWeight: '500' }}>Total Outstanding Receivables</h4>
+                        <h2 style={{ margin: 'var(--spacing-4) 0 0 0', color: 'var(--error)', fontSize: 'var(--text-3xl)', fontWeight: '700' }}>₹{totalReceivables.toFixed(2)}</h2>
                     </div>
                     <div style={{ backgroundColor: 'var(--surface-container-low)', padding: 'var(--spacing-16) var(--spacing-20)', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-sm)', borderLeft: '4px solid var(--success)' }}>
-                        <h4 style={{ margin: 0, fontSize: '0.875rem', color: 'var(--on-surface-variant)', fontWeight: '500' }}>Parties with Outstanding Dues</h4>
-                        <h2 style={{ margin: 'var(--spacing-4) 0 0 0', color: 'var(--success)', fontSize: '2rem', fontWeight: '700' }}>{partiesWithDues}</h2>
+                        <h4 style={{ margin: 0, fontSize: 'var(--text-sm)', color: 'var(--on-surface-variant)', fontWeight: '500' }}>Parties with Outstanding Dues</h4>
+                        <h2 style={{ margin: 'var(--spacing-4) 0 0 0', color: 'var(--success)', fontSize: 'var(--text-3xl)', fontWeight: '700' }}>{partiesWithDues}</h2>
                     </div>
                 </div>
             )}
@@ -170,18 +171,18 @@ export default function PartiesTab({ parties, setParties, salesLedger }) {
                         <div style={{ flex: '2 1 600px', backgroundColor: 'var(--surface-container-low)', borderRadius: 'var(--radius-lg)', padding: 'var(--spacing-20)', boxShadow: 'var(--shadow-sm)' }}>
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 'var(--spacing-12)', marginBottom: 'var(--spacing-16)' }}>
                                 <h3 style={{ color: 'var(--primary)', margin: 0, display: 'flex', alignItems: 'center', gap: 'var(--spacing-8)' }}>
-                                    <span className="material-icons">supervised_user_circle</span>Party Directory
+                                    <Icon name="supervised_user_circle" className="material-icons"/>Party Directory
                                 </h3>
                                 
                                 {/* Search and Filters */}
                                 <div style={{ display: 'flex', gap: 'var(--spacing-8)', alignItems: 'center', width: '100%', maxWidth: '400px' }}>
-                                    <span className="material-icons" style={{ color: 'var(--on-surface-variant)' }}>search</span>
+                                    <Icon name="search" className="material-icons" style={{ color: 'var(--on-surface-variant)' }}/>
                                     <input 
                                         type="text" 
                                         placeholder="Search by name, phone, gstin..." 
                                         value={searchQuery} 
                                         onChange={(e) => setSearchQuery(e.target.value)}
-                                        style={{ padding: 'var(--spacing-8) var(--spacing-12)', fontSize: '0.875rem' }}
+                                        style={{ padding: 'var(--spacing-8) var(--spacing-12)', fontSize: 'var(--text-sm)' }}
                                     />
                                 </div>
                             </div>
@@ -231,14 +232,14 @@ export default function PartiesTab({ parties, setParties, salesLedger }) {
                                                 <tr key={party.id} style={{ cursor: 'pointer' }} onClick={() => setSelectedPartyId(party.id)}>
                                                     <td style={{ fontWeight: '600', color: 'var(--primary)' }}>
                                                         {party.name}
-                                                        {party.notes && <div style={{ fontWeight: '400', fontSize: '0.75rem', color: 'var(--on-surface-variant)', marginTop: '2px' }}>{party.notes}</div>}
+                                                        {party.notes && <div style={{ fontWeight: '400', fontSize: 'var(--text-xs)', color: 'var(--on-surface-variant)', marginTop: '2px' }}>{party.notes}</div>}
                                                     </td>
-                                                    <td style={{ fontSize: '0.875rem' }}>
-                                                        <div><span className="material-icons" style={{ fontSize: '12px', verticalAlign: 'middle', marginRight: '4px' }}>phone</span>{party.phone}</div>
-                                                        {party.email && <div><span className="material-icons" style={{ fontSize: '12px', verticalAlign: 'middle', marginRight: '4px' }}>email</span>{party.email}</div>}
+                                                    <td style={{ fontSize: 'var(--text-sm)' }}>
+                                                        <div><Icon name="phone" className="material-icons" style={{ fontSize: 'var(--text-xs)', verticalAlign: 'middle', marginRight: 'var(--spacing-4)' }}/>{party.phone}</div>
+                                                        {party.email && <div><Icon name="email" className="material-icons" style={{ fontSize: 'var(--text-xs)', verticalAlign: 'middle', marginRight: 'var(--spacing-4)' }}/>{party.email}</div>}
                                                     </td>
-                                                    <td style={{ fontFamily: 'monospace', fontSize: '0.875rem' }}>{party.gstin || '-'}</td>
-                                                    <td style={{ textAlign: 'right', fontWeight: '700', fontSize: '1rem' }}>
+                                                    <td style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-sm)' }}>{party.gstin || '-'}</td>
+                                                    <td style={{ textAlign: 'right', fontWeight: '700', fontSize: 'var(--text-base)' }}>
                                                         {party.balance > 0 ? (
                                                             <span style={{ color: 'var(--error)', backgroundColor: 'var(--error-container)', padding: 'var(--spacing-4) var(--spacing-8)', borderRadius: 'var(--radius-md)' }}>
                                                                 ₹{party.balance.toFixed(2)}
@@ -252,10 +253,10 @@ export default function PartiesTab({ parties, setParties, salesLedger }) {
                                                     <td style={{ textAlign: 'center' }} onClick={(e) => e.stopPropagation()}>
                                                         <div style={{ display: 'flex', justifyContent: 'center' }}>
                                                             <button className="btn-sm btn-edit" onClick={() => startEditing(party)} title="Edit party details">
-                                                                <span className="material-icons" style={{ fontSize: '16px' }}>edit</span>
+                                                                <Icon name="edit" className="material-icons" style={{ fontSize: 'var(--text-base)' }}/>
                                                             </button>
                                                             <button className="btn-sm btn-delete" onClick={() => handleDeleteParty(party)} title="Delete party">
-                                                                <span className="material-icons" style={{ fontSize: '16px' }}>delete</span>
+                                                                <Icon name="delete" className="material-icons" style={{ fontSize: 'var(--text-base)' }}/>
                                                             </button>
                                                         </div>
                                                     </td>
@@ -269,7 +270,7 @@ export default function PartiesTab({ parties, setParties, salesLedger }) {
 
                         {/* Add/Edit Party Form Section */}
                         <div style={{ flex: '1 1 300px', backgroundColor: 'var(--surface-container-low)', borderRadius: 'var(--radius-lg)', padding: 'var(--spacing-20)', boxShadow: 'var(--shadow-sm)', height: 'fit-content' }}>
-                            <h4 style={{ color: 'var(--secondary)', marginTop: 0, marginBottom: 'var(--spacing-16)', fontSize: '1.125rem', fontWeight: '600' }}>
+                            <h4 style={{ color: 'var(--secondary)', marginTop: 0, marginBottom: 'var(--spacing-16)', fontSize: 'var(--text-lg)', fontWeight: '600' }}>
                                 {editingPartyId ? 'Edit Party Details' : 'Add New Party'}
                             </h4>
                             <form onSubmit={editingPartyId ? handleUpdateParty : handleAddParty} style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-12)' }}>
@@ -309,7 +310,7 @@ export default function PartiesTab({ parties, setParties, salesLedger }) {
                                         value={newParty.gstin} 
                                         onChange={(e) => setNewParty(prev => ({ ...prev, gstin: e.target.value }))} 
                                         placeholder="GST Registration No." 
-                                        style={{ fontFamily: 'monospace' }}
+                                        style={{ fontFamily: 'var(--font-mono)' }}
                                     />
                                 </div>
                                 <div>
@@ -334,8 +335,8 @@ export default function PartiesTab({ parties, setParties, salesLedger }) {
                                 </div>
 
                                 <div style={{ display: 'flex', gap: 'var(--spacing-8)', marginTop: 'var(--spacing-8)' }}>
-                                    <button type="submit" className="action-btn" style={{ margin: 0, flex: 1, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '8px' }}>
-                                        <span className="material-icons">{editingPartyId ? 'save' : 'person_add'}</span>
+                                    <button type="submit" className="action-btn" style={{ margin: 0, flex: 1, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 'var(--spacing-8)' }}>
+                                        <Icon name={editingPartyId ? 'save' : 'person_add'} className="material-icons"/>
                                         {editingPartyId ? 'Save Changes' : 'Create Party'}
                                     </button>
                                     {editingPartyId && (
@@ -361,9 +362,9 @@ export default function PartiesTab({ parties, setParties, salesLedger }) {
                             <button 
                                 className="btn-sm" 
                                 onClick={() => { setSelectedPartyId(null); setShowPaymentForm(false); }}
-                                style={{ margin: 0, display: 'flex', alignItems: 'center', gap: '4px', backgroundColor: 'var(--surface-container-high)', color: 'var(--on-surface)' }}
+                                style={{ margin: 0, display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)', backgroundColor: 'var(--surface-container-high)', color: 'var(--on-surface)' }}
                             >
-                                <span className="material-icons" style={{ fontSize: '18px' }}>arrow_back</span>
+                                <Icon name="arrow_back" className="material-icons" style={{ fontSize: 'var(--text-lg)' }}/>
                                 Back to Directory
                             </button>
                             <h3 style={{ margin: 0, color: 'var(--primary)' }}>Party Details & Ledger</h3>
@@ -378,18 +379,18 @@ export default function PartiesTab({ parties, setParties, salesLedger }) {
                                     {/* Profile Card */}
                                     <div style={{ backgroundColor: 'var(--surface-container-low)', padding: 'var(--spacing-20)', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-sm)' }}>
                                         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-16)', marginBottom: 'var(--spacing-16)' }}>
-                                            <div style={{ width: '60px', height: '60px', borderRadius: '50%', backgroundColor: 'var(--primary)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem', fontWeight: 'bold' }}>
+                                            <div style={{ width: '60px', height: '60px', borderRadius: '50%', backgroundColor: 'var(--primary)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 'var(--text-2xl)', fontWeight: 'bold' }}>
                                                 {selectedParty.name.charAt(0).toUpperCase()}
                                             </div>
                                             <div>
                                                 <h4 style={{ margin: 0, color: 'var(--primary)' }}>{selectedParty.name}</h4>
-                                                <span style={{ fontSize: '0.85rem', color: 'var(--on-surface-variant)' }}>Party ID: {selectedParty.id}</span>
+                                                <span style={{ fontSize: 'var(--text-sm)', color: 'var(--on-surface-variant)' }}>Party ID: {selectedParty.id}</span>
                                             </div>
                                         </div>
 
                                         <hr style={{ border: 'none', borderTop: '1px solid var(--outline-variant)', margin: 'var(--spacing-16) 0' }} />
 
-                                        <div style={{ display: 'grid', gap: 'var(--spacing-12)', fontSize: '0.875rem' }}>
+                                        <div style={{ display: 'grid', gap: 'var(--spacing-12)', fontSize: 'var(--text-sm)' }}>
                                             {selectedParty.phone && (
                                                 <div>
                                                     <span style={{ fontWeight: '600', color: 'var(--on-surface)', display: 'block' }}>Phone Number:</span>
@@ -405,7 +406,7 @@ export default function PartiesTab({ parties, setParties, salesLedger }) {
                                             {selectedParty.gstin && (
                                                 <div>
                                                     <span style={{ fontWeight: '600', color: 'var(--on-surface)', display: 'block' }}>GSTIN Number:</span>
-                                                    <span style={{ color: 'var(--on-surface-variant)', fontFamily: 'monospace' }}>{selectedParty.gstin}</span>
+                                                    <span style={{ color: 'var(--on-surface-variant)', fontFamily: 'var(--font-mono)' }}>{selectedParty.gstin}</span>
                                                 </div>
                                             )}
                                             {selectedParty.address && (
@@ -425,13 +426,13 @@ export default function PartiesTab({ parties, setParties, salesLedger }) {
 
                                     {/* Financial Balance Status */}
                                     <div style={{ backgroundColor: selectedParty.balance > 0 ? 'var(--error-container)' : 'var(--success-container)', color: selectedParty.balance > 0 ? 'var(--error)' : 'var(--success)', padding: 'var(--spacing-20)', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-sm)', textAlign: 'center' }}>
-                                        <span style={{ fontSize: '0.875rem', fontWeight: '500', display: 'block', textTransform: 'uppercase', letterSpacing: '1px' }}>
+                                        <span style={{ fontSize: 'var(--text-sm)', fontWeight: '500', display: 'block', textTransform: 'uppercase', letterSpacing: '1px' }}>
                                             {selectedParty.balance > 0 ? 'Outstanding Balance' : 'Outstanding Balance'}
                                         </span>
-                                        <h2 style={{ fontSize: '2.5rem', fontWeight: '800', margin: 'var(--spacing-8) 0', color: 'inherit' }}>
+                                        <h2 style={{ fontSize: 'var(--text-3xl)', fontWeight: '800', margin: 'var(--spacing-8) 0', color: 'inherit' }}>
                                             ₹{selectedParty.balance.toFixed(2)}
                                         </h2>
-                                        <span style={{ fontSize: '0.875rem' }}>
+                                        <span style={{ fontSize: 'var(--text-sm)' }}>
                                             {selectedParty.balance > 0 ? 'Payment is overdue' : 'Ledger is settled. Perfect!'}
                                         </span>
 
@@ -510,8 +511,8 @@ export default function PartiesTab({ parties, setParties, salesLedger }) {
 
                                 {/* Right Side: Ledger history */}
                                 <div style={{ flex: '2 1 500px', backgroundColor: 'var(--surface-container-low)', padding: 'var(--spacing-20)', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-sm)' }}>
-                                    <h4 style={{ color: 'var(--primary)', marginTop: 0, marginBottom: 'var(--spacing-16)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                        <span className="material-icons">receipt_long</span>Ledger Transaction History
+                                    <h4 style={{ color: 'var(--primary)', marginTop: 0, marginBottom: 'var(--spacing-16)', display: 'flex', alignItems: 'center', gap: 'var(--spacing-8)' }}>
+                                        <Icon name="receipt_long" className="material-icons"/>Ledger Transaction History
                                     </h4>
 
                                     {selectedParty.history.length === 0 ? (
@@ -540,9 +541,9 @@ export default function PartiesTab({ parties, setParties, salesLedger }) {
                                                             <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-8)', marginBottom: 'var(--spacing-4)' }}>
                                                                 <span 
                                                                     style={{ 
-                                                                        fontSize: '0.75rem', 
+                                                                        fontSize: 'var(--text-xs)', 
                                                                         fontWeight: '700', 
-                                                                        padding: '2px 6px', 
+                                                                        padding: '2px var(--spacing-8)', 
                                                                         borderRadius: '4px', 
                                                                         textTransform: 'uppercase',
                                                                         backgroundColor: isSale ? 'var(--error-container)' : 'var(--success-container)',
@@ -551,15 +552,15 @@ export default function PartiesTab({ parties, setParties, salesLedger }) {
                                                                 >
                                                                     {isSale ? 'Sale Credit' : 'Payment Received'}
                                                                 </span>
-                                                                <span style={{ fontSize: '0.85rem', color: 'var(--on-surface-variant)' }}>
+                                                                <span style={{ fontSize: 'var(--text-sm)', color: 'var(--on-surface-variant)' }}>
                                                                     {new Date(txn.date).toLocaleDateString('en-IN')} {new Date(txn.date).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}
                                                                 </span>
                                                             </div>
-                                                            <p style={{ margin: 0, fontWeight: '600', color: 'var(--on-surface)', fontSize: '0.925rem' }}>
+                                                            <p style={{ margin: 0, fontWeight: '600', color: 'var(--on-surface)', fontSize: 'var(--text-sm)' }}>
                                                                 {txn.description}
                                                             </p>
                                                             {txn.invoiceNo && (
-                                                                <span style={{ fontSize: '0.75rem', color: 'var(--primary)', fontWeight: 'bold', fontFamily: 'monospace' }}>
+                                                                <span style={{ fontSize: 'var(--text-xs)', color: 'var(--primary)', fontWeight: 'bold', fontFamily: 'var(--font-mono)' }}>
                                                                     Invoice No: {txn.invoiceNo}
                                                                 </span>
                                                             )}
@@ -567,19 +568,19 @@ export default function PartiesTab({ parties, setParties, salesLedger }) {
                                                         <div style={{ textAlign: 'right' }}>
                                                             {isSale ? (
                                                                 <>
-                                                                    <div style={{ fontSize: '1.125rem', fontWeight: '700', color: 'var(--error)' }}>
+                                                                    <div style={{ fontSize: 'var(--text-lg)', fontWeight: '700', color: 'var(--error)' }}>
                                                                         +₹{(txn.amount - txn.paid).toFixed(2)}
                                                                     </div>
-                                                                    <span style={{ fontSize: '0.75rem', color: 'var(--on-surface-variant)' }}>
+                                                                    <span style={{ fontSize: 'var(--text-xs)', color: 'var(--on-surface-variant)' }}>
                                                                         Bill: ₹{txn.amount.toFixed(0)} | Paid: ₹{txn.paid.toFixed(0)}
                                                                     </span>
                                                                 </>
                                                             ) : (
                                                                 <>
-                                                                    <div style={{ fontSize: '1.125rem', fontWeight: '700', color: 'var(--success)' }}>
+                                                                    <div style={{ fontSize: 'var(--text-lg)', fontWeight: '700', color: 'var(--success)' }}>
                                                                         -₹{txn.amount.toFixed(2)}
                                                                     </div>
-                                                                    <span style={{ fontSize: '0.75rem', color: 'var(--on-surface-variant)' }}>
+                                                                    <span style={{ fontSize: 'var(--text-xs)', color: 'var(--on-surface-variant)' }}>
                                                                         Mode: {txn.paymentMode}
                                                                     </span>
                                                                 </>

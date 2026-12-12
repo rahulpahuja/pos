@@ -1,0 +1,2 @@
+/* Cascade order: legacy app CSS sits below Astryx so Astryx components keep their styles. */
+@layer reset, legacy, astryx-base, astryx-theme;

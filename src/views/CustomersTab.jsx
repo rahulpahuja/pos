@@ -1,3 +1,4 @@
+import Icon from '../components/Icon';
 import React from 'react';
 
 export default function CustomersTab({ customers, setCustomers }) {
@@ -26,15 +27,15 @@ export default function CustomersTab({ customers, setCustomers }) {
                             {sortedCustomers.map((customer) => (
                                 <tr key={customer.id} style={{ borderBottom: '1px solid var(--outline-variant)' }}>
                                     <td style={{ padding: 'var(--spacing-12) var(--spacing-16)', color: 'var(--on-surface)' }}>{customer.name}</td>
-                                    <td style={{ padding: 'var(--spacing-12) var(--spacing-16)', color: 'var(--on-surface)', fontFamily: 'monospace' }}>{customer.phone}</td>
-                                    <td style={{ padding: 'var(--spacing-12) var(--spacing-16)', color: 'var(--on-surface-variant)', fontSize: '0.875rem' }}>{new Date(customer.joinDate).toLocaleDateString('en-IN')}</td>
+                                    <td style={{ padding: 'var(--spacing-12) var(--spacing-16)', color: 'var(--on-surface)', fontFamily: 'var(--font-mono)' }}>{customer.phone}</td>
+                                    <td style={{ padding: 'var(--spacing-12) var(--spacing-16)', color: 'var(--on-surface-variant)', fontSize: 'var(--text-sm)' }}>{new Date(customer.joinDate).toLocaleDateString('en-IN')}</td>
                                     <td style={{ padding: 'var(--spacing-12) var(--spacing-16)', textAlign: 'center' }}>
                                         <button 
                                             className="btn-sm btn-delete" 
                                             onClick={() => setCustomers(customers.filter(c => c.id !== customer.id))} 
                                             title="Delete customer"
                                         >
-                                            <span className="material-icons">delete</span>
+                                            <Icon name="delete" className="material-icons"/>
                                         </button>
                                     </td>
                                 </tr>
@@ -45,7 +46,7 @@ export default function CustomersTab({ customers, setCustomers }) {
             )}
             
             <div style={{ marginTop: 'var(--spacing-20)', padding: 'var(--spacing-16)', backgroundColor: 'var(--surface-container-low)', borderRadius: 'var(--radius-md)' }}>
-                <p style={{ marginTop: 0, color: 'var(--on-surface-variant)', fontSize: '0.875rem' }}>
+                <p style={{ marginTop: 0, color: 'var(--on-surface-variant)', fontSize: 'var(--text-sm)' }}>
                     <strong>Total Customers:</strong> {sortedCustomers.length}
                 </p>
             </div>

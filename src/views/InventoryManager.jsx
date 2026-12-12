@@ -1,14 +1,16 @@
+import Icon from '../components/Icon';
 import React, { useState, useEffect, useMemo } from 'react';
 import JsBarcode from 'jsbarcode';
 // Notice: ColorThief import is completely removed from here!
 
-const generateNewId = () => `M1x-${Date.now().toString().slice(-6)}`;
+const generateNewId = () => `M1X-${Date.now().toString().slice(-6)}`;
 const sizeOptions = ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL', 'XXXXL', 'XXXXXL', 'XXXXXXL', 'XXXXXXXL'];
 
 export default function InventoryManager({ catalog, setCatalog, userProfile, parties }) {
     const [isEditing, setIsEditing] = useState(false);
     const emptyProduct = { id: generateNewId(), name: '', category: '', gender: 'Unisex', costPrice: '', sellPrice: '', images: [], entryDate: '', variants: [], hsnCode: '', profitMargin: '', itemType: 'Goods', subCategory: '', brand: '', subCategoryPattern: 'default', supplierName: 'Generic', gstType: 'Non-GST', gstRate: '0', cgstRate: '0', sgstRate: '0' };
     const [product, setProduct] = useState(emptyProduct);
+    const [query, setQuery] = useState('');
     const [variantInput, setVariantInput] = useState({ colorName: '', colorCode: '', size: 'M', stockQty: '', barcode: '' });
     const [colorNamesList, setColorNamesList] = useState([]);
 
@@ -173,17 +175,25 @@ export default function InventoryManager({ catalog, setCatalog, userProfile, par
     };
 
     return (
+        <>
+        <div className="page-header">
+            <div>
+                <h2>Manage Inventory</h2>
+                <p>{catalog.length} products &middot; {catalog.reduce((t, i) => t + (i.variants || []).reduce((a, v) => a + (Number(v.stockQty) || 0), 0), 0)} units in stock</p>
+            </div>
+        </div>
         <div className="card">
-            <h3>{isEditing ? `Edit Product: ${product.id}` : 'Add New Product'}</h3>
-            <form onSubmit={handleSubmit}>
+            <h3>{isEditing ? `Edit product: ${product.id}` : 'Add new product'}</h3>
+            <form onSubmit={handleSubmit} className="inv-form">
+                <section className="inv-section"><h4 className="inv-section-title">Basic information</h4>
                 <div className="form-group"><label>Product ID</label><input type="text" value={product.id} readOnly style={{ color: '#aaa' }} /></div>
                 <div className="form-group"><label>Product Name</label><input type="text" name="name" value={product.name} onChange={handleInputChange} required /></div>
-                <div className="row-group">
+                <div className="inv-grid">
                     <div><label>Category</label><input type="text" name="category" list="categoryOptions" value={product.category} onChange={handleInputChange} placeholder="Select or type..." required /><datalist id="categoryOptions">{uniqueCategories.map((cat, i) => <option key={i} value={cat} />)}</datalist></div>
                     <div><label>Gender</label><select name="gender" value={product.gender} onChange={handleInputChange}><option value="Male">Male</option><option value="Female">Female</option><option value="Unisex">Unisex</option></select></div>
                     <div><label>HSN Code</label><input type="text" name="hsnCode" value={product.hsnCode || ''} onChange={handleInputChange} placeholder="e.g. 6109" /></div>
                 </div>
-                <div className="row-group" style={{ marginTop: '15px' }}>
+                <div className="inv-grid">
                     <div>
                         <label>Item Type</label>
                         <select name="itemType" value={product.itemType || 'Goods'} onChange={handleInputChange}>
@@ -202,12 +212,16 @@ export default function InventoryManager({ catalog, setCatalog, userProfile, par
                         <input type="text" name="brand" value={product.brand || ''} onChange={handleInputChange} placeholder="e.g. AeroWalk" />
                     </div>
                 </div>
-                <div className="row-group" style={{ marginTop: '15px' }}>
+                </section>
+                <section className="inv-section"><h4 className="inv-section-title">Pricing</h4>
+                <div className="inv-grid">
                     <div><label>Cost Price</label><div className="input-wrapper"><span className="currency-symbol">₹</span><input type="number" name="costPrice" value={product.costPrice} onChange={handleInputChange} min="0" required /></div></div>
                     <div><label>Profit Margin (%)</label><input type="number" name="profitMargin" value={product.profitMargin || ''} onChange={handleInputChange} placeholder="e.g. 20" step="0.01" /></div>
                     <div><label>Sell Price (MRP)</label><div className="input-wrapper"><span className="currency-symbol">₹</span><input type="number" name="sellPrice" value={product.sellPrice} onChange={handleInputChange} min="0" required /></div></div>
                 </div>
-                <div className="row-group" style={{ marginTop: '15px' }}>
+                </section>
+                <section className="inv-section"><h4 className="inv-section-title">Supplier &amp; tax</h4>
+                <div className="inv-grid">
                     <div>
                         <label>Subcategory Pattern (Optional)</label>
                         <input 
@@ -235,7 +249,7 @@ export default function InventoryManager({ catalog, setCatalog, userProfile, par
                         </datalist>
                     </div>
                 </div>
-                <div className="row-group" style={{ marginTop: '15px' }}>
+                <div className="inv-grid">
                     <div>
                         <label>Tax Type</label>
                         <select name="gstType" value={product.gstType || 'Non-GST'} onChange={handleInputChange}>
@@ -261,7 +275,7 @@ export default function InventoryManager({ catalog, setCatalog, userProfile, par
                             </div>
                             <div>
                                 <label>Split Rates (Auto-calculated)</label>
-                                <div style={{ display: 'flex', gap: '10px', height: '100%', alignItems: 'center', fontSize: '0.9rem', color: 'var(--on-surface-variant)', fontWeight: '500', paddingLeft: '5px' }}>
+                                <div style={{ display: 'flex', gap: 'var(--spacing-12)', height: '100%', alignItems: 'center', fontSize: 'var(--text-sm)', color: 'var(--on-surface-variant)', fontWeight: '500', paddingLeft: '5px' }}>
                                     <span>CGST: {product.cgstRate || 0}%</span>
                                     <span>|</span>
                                     <span>SGST: {product.sgstRate || 0}%</span>
@@ -270,43 +284,46 @@ export default function InventoryManager({ catalog, setCatalog, userProfile, par
                         </>
                     )}
                 </div>
-                <div className="form-group" style={{ marginTop: '15px' }}>
+                </section>
+                <section className="inv-section"><h4 className="inv-section-title">Images</h4>
+                <div className="form-group" style={{ marginTop: 'var(--spacing-16)' }}>
                     <label>Images (Max 5)</label><input id="imageInput" type="file" multiple accept="image/*" onChange={handleImageUpload} />
-                    {product.images.length > 0 && (<div style={{ marginTop: '15px', display: 'flex', gap: '10px', flexWrap: 'wrap' }}>{product.images.map((imgSrc, index) => (<img key={index} src={imgSrc} alt="Preview" className="img-preview" />))}</div>)}
+                    {product.images.length > 0 && (<div style={{ marginTop: 'var(--spacing-16)', display: 'flex', gap: 'var(--spacing-12)', flexWrap: 'wrap' }}>{product.images.map((imgSrc, index) => (<img key={index} src={imgSrc} alt="Preview" className="img-preview" />))}</div>)}
                 </div>
                 
-                {/* Variants Section */}
-                <div id="variant-input-section" className="form-group" style={{ marginTop: '15px', border: '1px solid var(--outline-variant)', borderRadius: 'var(--radius-md)', padding: '15px', backgroundColor: 'var(--surface-container-low)' }}>
-                    <label style={{ fontWeight: 700, display: 'block', marginBottom: '12px' }}>{variantInput.colorName ? 'Modify Variant' : 'Add Color/Size/Stock Variant'}</label>
-                    <div className="row-group" style={{ gap: '12px' }}>
+                </section>
+                <section className="inv-section"><h4 className="inv-section-title">Variants &amp; stock</h4>
+                <div id="variant-input-section" className="form-group" style={{ marginTop: 'var(--spacing-16)', border: '1px solid var(--outline-variant)', borderRadius: 'var(--radius-md)', padding: 'var(--spacing-16)', backgroundColor: 'var(--surface-container-low)' }}>
+                    <label style={{ fontWeight: '700', display: 'block', marginBottom: 'var(--spacing-12)' }}>{variantInput.colorName ? 'Modify Variant' : 'Add Color/Size/Stock Variant'}</label>
+                    <div className="inv-grid inv-grid-variant">
                         <div><label>Color Name</label><input type="text" name="colorName" value={variantInput.colorName} onChange={handleVariantInputChange} /></div>
                         <div><label>Color Code</label><input type="text" name="colorCode" value={variantInput.colorCode} onChange={handleVariantInputChange} /></div>
                         <div><label>Size</label><select name="size" value={variantInput.size} onChange={handleVariantInputChange}>{sizeOptions.map(s => <option key={s} value={s}>{s}</option>)}</select></div>
                         <div><label>Stock Qty</label><input type="number" name="stockQty" value={variantInput.stockQty} onChange={handleVariantInputChange} min="0" /></div>
-                        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'flex-end', gap: '6px' }}>
+                        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'flex-end', gap: 'var(--spacing-8)' }}>
                             <button type="button" className="btn-sm btn-edit" onClick={addVariant} style={{ height: '36px' }}>Add/Update</button>
                         </div>
                     </div>
                     {product.variants && product.variants.length > 0 && (
-                        <div style={{ marginTop: '15px', backgroundColor: 'var(--surface-container-low)', padding: '12px', borderRadius: 'var(--radius-md)' }}>
+                        <div style={{ marginTop: 'var(--spacing-16)', backgroundColor: 'var(--surface-container-low)', padding: 'var(--spacing-12)', borderRadius: 'var(--radius-md)' }}>
                             <strong>Variants:</strong>
                             {product.variants.map((v, i) => (
-                                <div key={v.barcode} style={{ backgroundColor: 'var(--surface-container-highest)', border: '1px solid var(--outline-variant)', borderRadius: 'var(--radius-md)', padding: '12px', marginBottom: '10px', display: 'flex', justifyContent: 'space-between' }}>
+                                <div key={v.barcode} style={{ backgroundColor: 'var(--surface-container-highest)', border: '1px solid var(--outline-variant)', borderRadius: 'var(--radius-md)', padding: 'var(--spacing-12)', marginBottom: 'var(--spacing-12)', display: 'flex', justifyContent: 'space-between' }}>
                                     <div>
-                                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                            <span style={{ fontWeight: 700 }}>{v.colorName}</span><span className="size-badge">{v.size}</span><span>Stock: {v.stockQty}</span>
+                                        <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-8)' }}>
+                                            <span style={{ fontWeight: '700' }}>{v.colorName}</span><span className="size-badge">{v.size}</span><span>Stock: {v.stockQty}</span>
                                         </div>
-                                        <div style={{ marginTop: '8px' }}>
-                                            <div style={{ fontSize: '0.85rem' }}>Barcode: <span style={{ fontFamily: 'monospace' }}>{v.barcode}</span></div>
+                                        <div style={{ marginTop: 'var(--spacing-8)' }}>
+                                            <div style={{ fontSize: 'var(--text-sm)' }}>Barcode: <span style={{ fontFamily: 'var(--font-mono)' }}>{v.barcode}</span></div>
                                             <div className="barcode-container"><svg id={`barcode-variant-${i}`}></svg></div>
                                         </div>
                                     </div>
-                                     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', justifyContent: 'center' }}>
-                                         <button type="button" className="btn-sm btn-edit" title="Duplicate Size" onClick={() => duplicateVariant(v)} style={{ display: 'flex', alignItems: 'center', gap: '4px', padding: '6px 10px', height: 'auto' }}>
-                                             <span className="material-icons" style={{ fontSize: '16px' }}>content_copy</span> Duplicate Size
+                                     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-8)', justifyContent: 'center' }}>
+                                         <button type="button" className="btn-sm btn-edit" title="Duplicate Size" onClick={() => duplicateVariant(v)} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)', padding: 'var(--spacing-8) var(--spacing-12)', height: 'auto' }}>
+                                             <Icon name="content_copy" className="material-icons" style={{ fontSize: 'var(--text-base)' }}/> Duplicate Size
                                          </button>
-                                         <button type="button" className="btn-sm btn-delete" onClick={() => removeVariant(v.barcode)} style={{ display: 'flex', alignItems: 'center', gap: '4px', padding: '6px 10px', height: 'auto' }}>
-                                             <span className="material-icons" style={{ fontSize: '16px' }}>delete</span> Delete
+                                         <button type="button" className="btn-sm btn-delete" onClick={() => removeVariant(v.barcode)} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)', padding: 'var(--spacing-8) var(--spacing-12)', height: 'auto' }}>
+                                             <Icon name="delete" className="material-icons" style={{ fontSize: 'var(--text-base)' }}/> Delete
                                          </button>
                                      </div>
                                 </div>
@@ -315,25 +332,51 @@ export default function InventoryManager({ catalog, setCatalog, userProfile, par
                     )}
                 </div>
 
-                <button type="submit" className="action-btn">{isEditing ? 'Update Product' : 'Save Product'}</button>
+                </section>
+                <div className="inv-actions">
+                    <button type="submit" className="action-btn" style={{ width: 'auto', margin: 0 }}><Icon name="save" /> {isEditing ? 'Update product' : 'Save product'}</button>
+                    {isEditing && <button type="button" className="btn-sm" onClick={() => { setIsEditing(false); setProduct({ ...emptyProduct, id: generateNewId() }); }}>Cancel</button>}
+                </div>
             </form>
 
-            <div style={{ marginTop: '40px' }}>
-                <h3 style={{ borderBottom: '1px solid var(--outline-variant)', paddingBottom: '10px' }}>Current Inventory</h3>
-                {catalog.map((item, index) => (
-                    <div key={index} style={{ borderBottom: '1px solid var(--surface-container-high)', padding: '15px 0', display: 'flex', justifyContent: 'space-between' }}>
-                        <div>
-                            <strong>{item.name}</strong>
-                            {item.variants && item.variants.map(v => <span key={v.barcode} className="size-badge" style={{ marginLeft: '8px' }}>{v.colorName}/{v.size}/Stk:{v.stockQty}</span>)}
-                            <br /><small>{item.id} {item.hsnCode ? `| HSN: ${item.hsnCode}` : ''} | Brand: {item.brand || 'Generic'} | Supplier: {item.supplierName || 'Generic'} | Type: {item.itemType || 'Goods'} | Subcat: {item.subCategory || 'Other'}{item.subCategoryPattern && item.subCategoryPattern !== 'default' ? ` (${item.subCategoryPattern})` : ''} | Tax: {item.gstType === 'GST' ? `GST ${item.gstRate}% (CGST ${item.cgstRate}%, SGST ${item.sgstRate}%)` : 'Non-GST'} | MRP: ₹{item.sellPrice} {item.profitMargin ? `| Margin: ${item.profitMargin}%` : ''}</small>
-                        </div>
-                        <div>
-                            <button onClick={() => { setProduct(item); setIsEditing(true); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="btn-sm btn-edit"><span className="material-icons">edit</span></button>
-                            <button onClick={() => { if (window.confirm(`Delete ${item.id}?`)) setCatalog(catalog.filter(i => i.id !== item.id)); }} className="btn-sm btn-delete"><span className="material-icons">delete</span></button>
-                        </div>
-                    </div>
-                ))}
+            </div>
+
+        <div className="card">
+            <div className="inv-list-head">
+                <h3>Current inventory</h3>
+                <div className="inv-search">
+                    <Icon name="search" />
+                    <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search name, ID, category or brand" aria-label="Search inventory" />
+                </div>
+            </div>
+            <div className="inv-table-wrap">
+                <table className="inv-table">
+                    <thead><tr><th>Product</th><th>Category</th><th>Variants</th><th className="num">Stock</th><th className="num">MRP</th><th className="num">Margin</th><th>Tax</th><th><span className="sr-only">Actions</span></th></tr></thead>
+                    <tbody>
+                        {catalog.filter(i => !query || [i.name, i.id, i.category, i.brand].some(f => (f || '').toLowerCase().includes(query.toLowerCase()))).map((item) => {
+                            const variants = item.variants || [];
+                            const stock = variants.reduce((a, v) => a + (Number(v.stockQty) || 0), 0);
+                            const colors = [...new Set(variants.map(v => v.colorName))];
+                            return (
+                                <tr key={item.id}>
+                                    <td><div className="inv-name">{item.name}</div><div className="inv-sub">{item.id} &middot; {item.brand || 'Generic'}{item.hsnCode ? ` · HSN ${item.hsnCode}` : ''}</div></td>
+                                    <td>{item.category || '—'}<div className="inv-sub">{item.subCategory || 'Other'} &middot; {item.itemType || 'Goods'}</div></td>
+                                    <td>{variants.length} variants<div className="inv-sub" title={variants.map(v => `${v.colorName}/${v.size}: ${v.stockQty}`).join(', ')}>{colors.join(', ') || '—'}</div></td>
+                                    <td className="num"><span className={`inv-stock ${stock <= 10 ? 'low' : ''}`}>{stock}</span></td>
+                                    <td className="num">₹{item.sellPrice}</td>
+                                    <td className="num">{item.profitMargin ? `${item.profitMargin}%` : '—'}</td>
+                                    <td>{item.gstType === 'GST' ? `GST ${item.gstRate}%` : 'Non-GST'}</td>
+                                    <td className="inv-row-actions">
+                                        <button type="button" aria-label={`Edit ${item.name}`} onClick={() => { setProduct(item); setIsEditing(true); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="btn-sm btn-edit"><Icon name="edit" /></button>
+                                        <button type="button" aria-label={`Delete ${item.name}`} onClick={() => { if (window.confirm(`Delete ${item.id}?`)) setCatalog(catalog.filter(i => i.id !== item.id)); }} className="btn-sm btn-delete"><Icon name="delete" /></button>
+                                    </td>
+                                </tr>
+                            );
+                        })}
+                    </tbody>
+                </table>
             </div>
         </div>
+        </>
     );
 }

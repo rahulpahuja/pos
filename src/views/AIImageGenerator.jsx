@@ -1,3 +1,4 @@
+import Icon from '../components/Icon';
 import React, { useState, useRef, useEffect } from 'react';
 
 const STYLES = [
@@ -44,17 +45,17 @@ function ImageCard({ img, onPreview, onDownload, onCopyUrl, selectedSize }) {
                         <div style={{
                             width: 36, height: 36, border: '3px solid var(--outline-variant)',
                             borderTopColor: 'var(--primary)', borderRadius: '50%',
-                            animation: 'spin 0.8s linear infinite', margin: '0 auto 8px',
+                            animation: 'spin 0.8s linear infinite', margin: '0 auto var(--spacing-8)',
                         }} />
-                        <div style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--primary)' }}>Generating…</div>
-                        <div style={{ fontSize: '0.72rem', marginTop: 2 }}>{elapsed}s</div>
+                        <div style={{ fontSize: 'var(--text-xs)', fontWeight: '600', color: 'var(--primary)' }}>Generating…</div>
+                        <div style={{ fontSize: 'var(--text-xs)', marginTop: 2 }}>{elapsed}s</div>
                     </div>
                 )}
                 {img.status === 'error' && (
                     <div style={{ textAlign: 'center', color: 'var(--error)', padding: 12 }}>
-                        <span className="material-icons" style={{ fontSize: 32, display: 'block', marginBottom: 4 }}>broken_image</span>
-                        <div style={{ fontSize: '0.78rem', fontWeight: 600 }}>Failed to generate</div>
-                        <div style={{ fontSize: '0.7rem', color: 'var(--on-surface-variant)', marginTop: 2 }}>{img.errorMsg}</div>
+                        <Icon name="broken_image" className="material-icons" style={{ fontSize: 'var(--text-3xl)', display: 'block', marginBottom: 4 }}/>
+                        <div style={{ fontSize: 'var(--text-xs)', fontWeight: '600' }}>Failed to generate</div>
+                        <div style={{ fontSize: 'var(--text-xs)', color: 'var(--on-surface-variant)', marginTop: 2 }}>{img.errorMsg}</div>
                     </div>
                 )}
                 {img.status === 'done' && (
@@ -70,32 +71,32 @@ function ImageCard({ img, onPreview, onDownload, onCopyUrl, selectedSize }) {
                             opacity: 0, transition: 'opacity 0.2s',
                             display: 'flex', alignItems: 'center', justifyContent: 'center',
                         }} className="img-hover-overlay">
-                            <span className="material-icons" style={{ color: '#fff', fontSize: 32 }}>open_in_full</span>
+                            <Icon name="open_in_full" className="material-icons" style={{ color: '#fff', fontSize: 'var(--text-3xl)' }}/>
                         </div>
                     </>
                 )}
             </div>
 
-            <div style={{ padding: '10px var(--spacing-12)' }}>
+            <div style={{ padding: 'var(--spacing-12) var(--spacing-12)' }}>
                 <p style={{
-                    margin: '0 0 6px', fontSize: '0.78rem', color: 'var(--on-surface)',
+                    margin: '0 0 var(--spacing-8)', fontSize: 'var(--text-xs)', color: 'var(--on-surface)',
                     whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
                 }} title={img.prompt}>{img.prompt}</p>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                     <span style={{
-                        fontSize: '0.7rem', color: 'var(--on-surface-variant)',
-                        background: 'var(--surface-container-high)', padding: '2px 6px',
+                        fontSize: 'var(--text-xs)', color: 'var(--on-surface-variant)',
+                        background: 'var(--surface-container-high)', padding: '2px var(--spacing-8)',
                         borderRadius: 'var(--radius-full)',
                     }}>{img.style}</span>
                     {img.status === 'done' && (
                         <div style={{ display: 'flex', gap: 4 }}>
                             <button onClick={() => onCopyUrl(img.blobUrl)} title="Copy URL"
                                 style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 4, color: 'var(--on-surface-variant)', borderRadius: 'var(--radius-sm)' }}>
-                                <span className="material-icons" style={{ fontSize: 16 }}>content_copy</span>
+                                <Icon name="content_copy" className="material-icons" style={{ fontSize: 'var(--text-base)' }}/>
                             </button>
                             <button onClick={() => onDownload(img)} title="Download"
                                 style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 4, color: 'var(--on-surface-variant)', borderRadius: 'var(--radius-sm)' }}>
-                                <span className="material-icons" style={{ fontSize: 16 }}>download</span>
+                                <Icon name="download" className="material-icons" style={{ fontSize: 'var(--text-base)' }}/>
                             </button>
                         </div>
                     )}
@@ -206,11 +207,11 @@ export default function AIImageGenerator() {
                         background: 'linear-gradient(135deg, var(--primary) 0%, var(--primary-container) 100%)',
                         display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
                     }}>
-                        <span className="material-icons" style={{ color: 'var(--on-primary)', fontSize: 24 }}>auto_awesome</span>
+                        <Icon name="auto_awesome" className="material-icons" style={{ color: 'var(--on-primary)', fontSize: 'var(--text-2xl)' }}/>
                     </div>
                     <div>
-                        <h2 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 700, color: 'var(--on-surface)' }}>AI Image Generator</h2>
-                        <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--on-surface-variant)' }}>Generate product images, banners & visuals using AI</p>
+                        <h2 style={{ margin: 0, fontSize: 'var(--text-xl)', fontWeight: '700', color: 'var(--on-surface)' }}>AI Image Generator</h2>
+                        <p style={{ margin: 0, fontSize: 'var(--text-xs)', color: 'var(--on-surface-variant)' }}>Generate product images, banners & visuals using AI</p>
                     </div>
                 </div>
             </div>
@@ -218,7 +219,7 @@ export default function AIImageGenerator() {
             <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 'var(--spacing-20)', maxWidth: 900 }}>
                 {/* Prompt */}
                 <div className="card" style={{ padding: 'var(--spacing-20)' }}>
-                    <label style={{ display: 'block', fontWeight: 600, fontSize: '0.875rem', color: 'var(--on-surface)', marginBottom: 'var(--spacing-8)' }}>
+                    <label style={{ display: 'block', fontWeight: '600', fontSize: 'var(--text-sm)', color: 'var(--on-surface)', marginBottom: 'var(--spacing-8)' }}>
                         Describe your image
                     </label>
                     <textarea
@@ -229,13 +230,13 @@ export default function AIImageGenerator() {
                         rows={3}
                         style={{
                             width: '100%', padding: 'var(--spacing-12)', borderRadius: 'var(--radius-md)',
-                            border: '1.5px solid var(--outline-variant)', fontSize: '0.9rem',
+                            border: '1.5px solid var(--outline-variant)', fontSize: 'var(--text-sm)',
                             fontFamily: 'var(--font-body)', resize: 'vertical',
                             background: 'var(--surface-container-lowest)', color: 'var(--on-surface)',
                             outline: 'none', lineHeight: 1.5, boxSizing: 'border-box',
                         }}
                     />
-                    <p style={{ margin: '6px 0 0', fontSize: '0.75rem', color: 'var(--on-surface-variant)' }}>
+                    <p style={{ margin: 'var(--spacing-8) 0 0', fontSize: 'var(--text-xs)', color: 'var(--on-surface-variant)' }}>
                         Tip: Ctrl + Enter to generate · Generation takes 20–60 seconds
                     </p>
                 </div>
@@ -244,11 +245,11 @@ export default function AIImageGenerator() {
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 'var(--spacing-16)' }}>
                     {/* Style */}
                     <div className="card" style={{ padding: 'var(--spacing-16)' }}>
-                        <label style={{ display: 'block', fontWeight: 600, fontSize: '0.8rem', color: 'var(--on-surface-variant)', marginBottom: 'var(--spacing-8)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Style</label>
+                        <label style={{ display: 'block', fontWeight: '600', fontSize: 'var(--text-xs)', color: 'var(--on-surface-variant)', marginBottom: 'var(--spacing-8)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Style</label>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                             {STYLES.map(s => (
                                 <button key={s.value} onClick={() => setSelectedStyle(s)} style={{
-                                    padding: '6px 10px', borderRadius: 'var(--radius-sm)', textAlign: 'left', cursor: 'pointer', fontSize: '0.85rem',
+                                    padding: 'var(--spacing-8) var(--spacing-12)', borderRadius: 'var(--radius-sm)', textAlign: 'left', cursor: 'pointer', fontSize: 'var(--text-sm)',
                                     border: selectedStyle.value === s.value ? '1.5px solid var(--primary)' : '1.5px solid transparent',
                                     background: selectedStyle.value === s.value ? 'var(--primary-container)' : 'transparent',
                                     color: selectedStyle.value === s.value ? 'var(--on-primary-container)' : 'var(--on-surface)',
@@ -260,17 +261,17 @@ export default function AIImageGenerator() {
 
                     {/* Size */}
                     <div className="card" style={{ padding: 'var(--spacing-16)' }}>
-                        <label style={{ display: 'block', fontWeight: 600, fontSize: '0.8rem', color: 'var(--on-surface-variant)', marginBottom: 'var(--spacing-8)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Size</label>
+                        <label style={{ display: 'block', fontWeight: '600', fontSize: 'var(--text-xs)', color: 'var(--on-surface-variant)', marginBottom: 'var(--spacing-8)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Size</label>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                             {SIZES.map(s => (
                                 <button key={s.label} onClick={() => setSelectedSize(s)} style={{
-                                    padding: '6px 10px', borderRadius: 'var(--radius-sm)', textAlign: 'left', cursor: 'pointer', fontSize: '0.85rem',
+                                    padding: 'var(--spacing-8) var(--spacing-12)', borderRadius: 'var(--radius-sm)', textAlign: 'left', cursor: 'pointer', fontSize: 'var(--text-sm)',
                                     border: selectedSize.label === s.label ? '1.5px solid var(--primary)' : '1.5px solid transparent',
                                     background: selectedSize.label === s.label ? 'var(--primary-container)' : 'transparent',
                                     color: selectedSize.label === s.label ? 'var(--on-primary-container)' : 'var(--on-surface)',
                                     fontWeight: selectedSize.label === s.label ? 600 : 400, transition: 'all 0.15s',
                                 }}>
-                                    {s.label} <span style={{ marginLeft: 6, fontSize: '0.75rem', color: 'var(--on-surface-variant)' }}>{s.w}×{s.h}</span>
+                                    {s.label} <span style={{ marginLeft: 6, fontSize: 'var(--text-xs)', color: 'var(--on-surface-variant)' }}>{s.w}×{s.h}</span>
                                 </button>
                             ))}
                         </div>
@@ -279,15 +280,15 @@ export default function AIImageGenerator() {
                     {/* Count + Generate */}
                     <div className="card" style={{ padding: 'var(--spacing-16)', display: 'flex', flexDirection: 'column', gap: 'var(--spacing-12)' }}>
                         <div>
-                            <label style={{ display: 'block', fontWeight: 600, fontSize: '0.8rem', color: 'var(--on-surface-variant)', marginBottom: 'var(--spacing-8)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Quantity</label>
+                            <label style={{ display: 'block', fontWeight: '600', fontSize: 'var(--text-xs)', color: 'var(--on-surface-variant)', marginBottom: 'var(--spacing-8)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Quantity</label>
                             <div style={{ display: 'flex', gap: 6 }}>
                                 {[1, 2, 4].map(n => (
                                     <button key={n} onClick={() => setCount(n)} style={{
-                                        flex: 1, padding: '6px', borderRadius: 'var(--radius-sm)',
+                                        flex: 1, padding: 'var(--spacing-8)', borderRadius: 'var(--radius-sm)',
                                         border: count === n ? '1.5px solid var(--primary)' : '1.5px solid var(--outline-variant)',
                                         background: count === n ? 'var(--primary)' : 'transparent',
                                         color: count === n ? 'var(--on-primary)' : 'var(--on-surface)',
-                                        fontWeight: 600, fontSize: '0.9rem', cursor: 'pointer', transition: 'all 0.15s',
+                                        fontWeight: '600', fontSize: 'var(--text-sm)', cursor: 'pointer', transition: 'all 0.15s',
                                     }}>{n}</button>
                                 ))}
                             </div>
@@ -301,13 +302,13 @@ export default function AIImageGenerator() {
                                 borderRadius: 'var(--radius-md)', border: 'none',
                                 background: isGenerating || !prompt.trim() ? 'var(--outline-variant)' : 'var(--primary)',
                                 color: isGenerating || !prompt.trim() ? 'var(--on-surface-variant)' : 'var(--on-primary)',
-                                fontWeight: 700, fontSize: '0.95rem',
+                                fontWeight: '700', fontSize: 'var(--text-sm)',
                                 cursor: isGenerating || !prompt.trim() ? 'not-allowed' : 'pointer',
                                 display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
                                 transition: 'all 0.2s',
                             }}
                         >
-                            <span className="material-icons" style={{ fontSize: 20 }}>auto_awesome</span>
+                            <Icon name="auto_awesome" className="material-icons" style={{ fontSize: 'var(--text-xl)' }}/>
                             Generate
                         </button>
 
@@ -315,10 +316,10 @@ export default function AIImageGenerator() {
                             <button onClick={handleClear} style={{
                                 padding: 'var(--spacing-8)', borderRadius: 'var(--radius-md)',
                                 border: '1.5px solid var(--outline-variant)', background: 'transparent',
-                                color: 'var(--on-surface-variant)', fontWeight: 500, fontSize: '0.85rem', cursor: 'pointer',
+                                color: 'var(--on-surface-variant)', fontWeight: '500', fontSize: 'var(--text-sm)', cursor: 'pointer',
                                 display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6,
                             }}>
-                                <span className="material-icons" style={{ fontSize: 16 }}>delete_sweep</span>
+                                <Icon name="delete_sweep" className="material-icons" style={{ fontSize: 'var(--text-base)' }}/>
                                 Clear All
                             </button>
                         )}
@@ -329,9 +330,9 @@ export default function AIImageGenerator() {
                     <div style={{
                         padding: 'var(--spacing-12) var(--spacing-16)', borderRadius: 'var(--radius-md)',
                         background: 'var(--error-container)', color: 'var(--error)',
-                        display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.875rem',
+                        display: 'flex', alignItems: 'center', gap: 8, fontSize: 'var(--text-sm)',
                     }}>
-                        <span className="material-icons" style={{ fontSize: 18 }}>error_outline</span>
+                        <Icon name="error_outline" className="material-icons" style={{ fontSize: 'var(--text-lg)' }}/>
                         {error}
                     </div>
                 )}
@@ -339,8 +340,8 @@ export default function AIImageGenerator() {
                 {/* Image Grid */}
                 {images.length > 0 ? (
                     <div>
-                        <h3 style={{ margin: '0 0 var(--spacing-12)', fontSize: '1rem', fontWeight: 600, color: 'var(--on-surface)' }}>
-                            Generated Images <span style={{ color: 'var(--on-surface-variant)', fontWeight: 400 }}>({images.length})</span>
+                        <h3 style={{ margin: '0 0 var(--spacing-12)', fontSize: 'var(--text-base)', fontWeight: '600', color: 'var(--on-surface)' }}>
+                            Generated Images <span style={{ color: 'var(--on-surface-variant)', fontWeight: '400' }}>({images.length})</span>
                         </h3>
                         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 'var(--spacing-16)' }}>
                             {images.map(img => (
@@ -361,9 +362,9 @@ export default function AIImageGenerator() {
                         color: 'var(--on-surface-variant)', borderRadius: 'var(--radius-xl)',
                         border: '2px dashed var(--outline-variant)', background: 'var(--surface-container-lowest)',
                     }}>
-                        <span className="material-icons" style={{ fontSize: 48, opacity: 0.3, display: 'block', marginBottom: 12 }}>image_search</span>
-                        <p style={{ margin: 0, fontWeight: 600, fontSize: '0.95rem' }}>No images yet</p>
-                        <p style={{ margin: '4px 0 0', fontSize: '0.8rem' }}>Enter a prompt above and hit Generate</p>
+                        <Icon name="image_search" className="material-icons" style={{ fontSize: 'var(--text-3xl)', opacity: 0.3, display: 'block', marginBottom: 12 }}/>
+                        <p style={{ margin: 0, fontWeight: '600', fontSize: 'var(--text-sm)' }}>No images yet</p>
+                        <p style={{ margin: 'var(--spacing-4) 0 0', fontSize: 'var(--text-xs)' }}>Enter a prompt above and hit Generate</p>
                     </div>
                 )}
             </div>
@@ -388,18 +389,18 @@ export default function AIImageGenerator() {
                             display: 'flex', alignItems: 'center', justifyContent: 'center',
                             cursor: 'pointer', boxShadow: 'var(--shadow-md)',
                         }}>
-                            <span className="material-icons" style={{ fontSize: 18, color: 'var(--on-surface)' }}>close</span>
+                            <Icon name="close" className="material-icons" style={{ fontSize: 'var(--text-lg)', color: 'var(--on-surface)' }}/>
                         </button>
                         <div style={{ marginTop: 12, textAlign: 'center' }}>
-                            <p style={{ margin: 0, color: '#fff', fontSize: '0.875rem', opacity: 0.8 }}>{previewImage.prompt}</p>
+                            <p style={{ margin: 0, color: '#fff', fontSize: 'var(--text-sm)', opacity: 0.8 }}>{previewImage.prompt}</p>
                             <div style={{ display: 'flex', gap: 12, justifyContent: 'center', marginTop: 10 }}>
                                 <button onClick={() => handleDownload(previewImage)} style={{
-                                    padding: '8px 20px', borderRadius: 'var(--radius-md)',
+                                    padding: 'var(--spacing-8) var(--spacing-20)', borderRadius: 'var(--radius-md)',
                                     background: 'var(--primary)', color: 'var(--on-primary)',
-                                    border: 'none', fontWeight: 600, cursor: 'pointer',
+                                    border: 'none', fontWeight: '600', cursor: 'pointer',
                                     display: 'flex', alignItems: 'center', gap: 6,
                                 }}>
-                                    <span className="material-icons" style={{ fontSize: 18 }}>download</span>
+                                    <Icon name="download" className="material-icons" style={{ fontSize: 'var(--text-lg)' }}/>
                                     Download
                                 </button>
                             </div>

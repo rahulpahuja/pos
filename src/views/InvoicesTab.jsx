@@ -1,10 +1,11 @@
+import Icon from '../components/Icon';
 import React, { useState, useMemo } from 'react';
 
 export default function InvoicesTab({ salesLedger, invoiceSettings, userProfile }) {
     const printInvoice = (invoice) => {
         const safeSettings = invoiceSettings || {
             paperSize: '80mm',
-            fontFamily: 'monospace',
+            fontFamily: 'var(--font-mono)',
             fontColor: '#000000',
             logo: null,
             logoHeight: 50,
@@ -12,7 +13,7 @@ export default function InvoicesTab({ salesLedger, invoiceSettings, userProfile 
             headerMessage: 'Dealer Under Composition Scheme',
             footerMessage: 'Thank you for shopping with us!',
             columns: { sno: true, item: true, variants: true, rate: true, qty: true, amount: true },
-            tableStyle: { borderWidth: 1, fontSize: 11, padding: 4 }
+            tableStyle: { borderWidth: 1, fontSize: 'var(--text-xs)', padding: 4 }
         };
 
         const printWindow = window.open('', '_blank', 'width=600,height=800');
@@ -203,7 +204,7 @@ export default function InvoicesTab({ salesLedger, invoiceSettings, userProfile 
     };
 
     const mailInvoice = (invoice) => {
-        const storeName = userProfile?.name || 'M1x Store';
+        const storeName = userProfile?.name || 'Mobile1x Store';
         const recipient = prompt(`Enter recipient email address for Customer ${invoice.customerName || ''}:`, '');
         if (recipient === null) return;
 
@@ -275,19 +276,19 @@ ${storeName}`;
             {/* Filters Section */}
             <div style={{ backgroundColor: 'var(--surface-container-low)', padding: 'var(--spacing-20)', borderRadius: 'var(--radius-lg)', marginBottom: 'var(--spacing-20)', boxShadow: 'var(--shadow-sm)' }}>
                 <h4 style={{ color: 'var(--secondary)', marginTop: 0, marginBottom: 'var(--spacing-16)' }}>
-                    <span className="material-icons" style={{ verticalAlign: 'middle', marginRight: 'var(--spacing-8)' }}>filter_list</span>
+                    <Icon name="filter_list" className="material-icons" style={{ verticalAlign: 'middle', marginRight: 'var(--spacing-8)' }}/>
                     Filters
                 </h4>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: 'var(--spacing-16)' }}>
                     <div>
-                        <label style={{ color: 'var(--on-surface)', display: 'block', marginBottom: 'var(--spacing-8)', fontSize: '0.875rem', fontWeight: '500' }}>Filter by Day</label>
+                        <label style={{ color: 'var(--on-surface)', display: 'block', marginBottom: 'var(--spacing-8)', fontSize: 'var(--text-sm)', fontWeight: '500' }}>Filter by Day</label>
                         <select value={invoiceFilterDay} onChange={(e) => setInvoiceFilterDay(e.target.value)} style={{ width: '100%', padding: 'var(--spacing-8)', backgroundColor: 'var(--surface-container-highest)', color: 'var(--on-surface)', border: '1px solid var(--outline-variant)', borderBottom: '2px solid var(--primary)', borderRadius: 'var(--radius-md) var(--radius-md) 0 0' }}>
                             <option value="">All Days</option>
                             {uniqueDays.map(day => <option key={day} value={day}>{day}</option>)}
                         </select>
                     </div>
                     <div>
-                        <label style={{ color: 'var(--on-surface)', display: 'block', marginBottom: 'var(--spacing-8)', fontSize: '0.875rem', fontWeight: '500' }}>Filter by Referrer</label>
+                        <label style={{ color: 'var(--on-surface)', display: 'block', marginBottom: 'var(--spacing-8)', fontSize: 'var(--text-sm)', fontWeight: '500' }}>Filter by Referrer</label>
                         <select value={invoiceFilterReferrer} onChange={(e) => setInvoiceFilterReferrer(e.target.value)} style={{ width: '100%', padding: 'var(--spacing-8)', backgroundColor: 'var(--surface-container-highest)', color: 'var(--on-surface)', border: '1px solid var(--outline-variant)', borderBottom: '2px solid var(--primary)', borderRadius: 'var(--radius-md) var(--radius-md) 0 0' }}>
                             <option value="">All Referrers</option>
                             {uniqueReferrersInvoices.map(referrer => <option key={referrer} value={referrer}>{referrer}</option>)}
@@ -323,12 +324,12 @@ ${storeName}`;
                         <tbody>
                             {filteredInvoices.map((invoice, idx) => (
                                 <tr key={idx} style={{ borderBottom: '1px solid var(--outline-variant)' }}>
-                                    <td style={{ padding: 'var(--spacing-12) var(--spacing-16)', color: 'var(--primary)', fontWeight: '600', fontFamily: 'monospace' }}>{invoice.invoiceNo}</td>
-                                    <td style={{ padding: 'var(--spacing-12) var(--spacing-16)', color: 'var(--on-surface)', fontSize: '0.875rem' }}>
+                                    <td style={{ padding: 'var(--spacing-12) var(--spacing-16)', color: 'var(--primary)', fontWeight: '600', fontFamily: 'var(--font-mono)' }}>{invoice.invoiceNo}</td>
+                                    <td style={{ padding: 'var(--spacing-12) var(--spacing-16)', color: 'var(--on-surface)', fontSize: 'var(--text-sm)' }}>
                                         {new Date(invoice.date).toLocaleDateString('en-IN')} {new Date(invoice.date).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}
                                     </td>
                                     <td style={{ padding: 'var(--spacing-12) var(--spacing-16)', color: 'var(--secondary)', fontWeight: '500' }}>{invoice.referrer || '-'}</td>
-                                    <td style={{ padding: 'var(--spacing-12) var(--spacing-16)', color: 'var(--on-surface)', fontSize: '0.875rem' }}>{invoice.customerName || '-'}</td>
+                                    <td style={{ padding: 'var(--spacing-12) var(--spacing-16)', color: 'var(--on-surface)', fontSize: 'var(--text-sm)' }}>{invoice.customerName || '-'}</td>
                                     <td style={{ padding: 'var(--spacing-12) var(--spacing-16)', color: 'var(--on-surface)', textAlign: 'right' }}>₹{invoice.subtotal.toFixed(2)}</td>
                                     <td style={{ padding: 'var(--spacing-12) var(--spacing-16)', color: invoice.discountPercentage > 0 ? 'var(--success)' : 'var(--on-surface)', textAlign: 'right' }}>
                                         {invoice.discountPercentage > 0 ? `${invoice.discountPercentage}% (-₹${invoice.discountAmount.toFixed(2)})` : 'None'}
@@ -342,18 +343,18 @@ ${storeName}`;
                                     </td>
                                     <td style={{ padding: 'var(--spacing-12) var(--spacing-16)', textAlign: 'center' }}>
                                         {invoice.status === 'VOID' ? (
-                                            <span style={{ color: 'var(--error)', backgroundColor: 'var(--error-container)', padding: '2px 8px', borderRadius: '4px', fontSize: '0.75rem', fontWeight: 'bold' }}>VOIDED</span>
+                                            <span style={{ color: 'var(--error)', backgroundColor: 'var(--error-container)', padding: '2px var(--spacing-8)', borderRadius: '4px', fontSize: 'var(--text-xs)', fontWeight: 'bold' }}>VOIDED</span>
                                         ) : invoice.status === 'RETURNED' ? (
-                                            <span style={{ color: 'var(--primary)', backgroundColor: 'var(--primary-container)', padding: '2px 8px', borderRadius: '4px', fontSize: '0.75rem', fontWeight: 'bold' }}>RETURNED</span>
+                                            <span style={{ color: 'var(--on-primary)', backgroundColor: 'var(--primary)', padding: '2px var(--spacing-8)', borderRadius: '4px', fontSize: 'var(--text-xs)', fontWeight: 'bold' }}>RETURNED</span>
                                         ) : invoice.balanceDue > 0 ? (
-                                            <span style={{ color: 'var(--error)', backgroundColor: 'var(--error-container)', padding: '2px 8px', borderRadius: '4px', fontSize: '0.75rem', fontWeight: 'bold' }}>DUE</span>
+                                            <span style={{ color: 'var(--error)', backgroundColor: 'var(--error-container)', padding: '2px var(--spacing-8)', borderRadius: '4px', fontSize: 'var(--text-xs)', fontWeight: 'bold' }}>DUE</span>
                                         ) : (
-                                            <span style={{ color: 'var(--success)', backgroundColor: 'var(--success-container)', padding: '2px 8px', borderRadius: '4px', fontSize: '0.75rem', fontWeight: 'bold' }}>PAID</span>
+                                            <span style={{ color: 'var(--success)', backgroundColor: 'var(--success-container)', padding: '2px var(--spacing-8)', borderRadius: '4px', fontSize: 'var(--text-xs)', fontWeight: 'bold' }}>PAID</span>
                                         )}
                                     </td>
-                                    <td style={{ padding: 'var(--spacing-12) var(--spacing-16)', color: 'var(--on-surface-variant)', textAlign: 'center', fontSize: '0.875rem' }}>{invoice.items.length}</td>
+                                    <td style={{ padding: 'var(--spacing-12) var(--spacing-16)', color: 'var(--on-surface-variant)', textAlign: 'center', fontSize: 'var(--text-sm)' }}>{invoice.items.length}</td>
                                     <td style={{ padding: 'var(--spacing-12) var(--spacing-16)', textAlign: 'center' }}>
-                                        <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', alignItems: 'center' }}>
+                                        <div style={{ display: 'flex', gap: 'var(--spacing-12)', justifyContent: 'center', alignItems: 'center' }}>
                                             <button 
                                                 onClick={() => printInvoice(invoice)} 
                                                 title="Download / Print Invoice" 
@@ -362,7 +363,7 @@ ${storeName}`;
                                                     border: 'none', 
                                                     cursor: 'pointer', 
                                                     color: 'var(--on-primary-container)', 
-                                                    padding: '6px', 
+                                                    padding: 'var(--spacing-8)', 
                                                     borderRadius: 'var(--radius-sm)',
                                                     display: 'flex',
                                                     alignItems: 'center',
@@ -372,7 +373,7 @@ ${storeName}`;
                                                 onMouseEnter={(e) => { e.currentTarget.style.filter = 'brightness(0.95)'; }}
                                                 onMouseLeave={(e) => { e.currentTarget.style.filter = 'none'; }}
                                             >
-                                                <span className="material-icons" style={{ fontSize: '18px' }}>download</span>
+                                                <Icon name="download" className="material-icons" style={{ fontSize: 'var(--text-lg)' }}/>
                                             </button>
                                             <button 
                                                 onClick={() => mailInvoice(invoice)} 
@@ -382,7 +383,7 @@ ${storeName}`;
                                                     border: 'none', 
                                                     cursor: 'pointer', 
                                                     color: 'var(--success)', 
-                                                    padding: '6px', 
+                                                    padding: 'var(--spacing-8)', 
                                                     borderRadius: 'var(--radius-sm)',
                                                     display: 'flex',
                                                     alignItems: 'center',
@@ -392,7 +393,7 @@ ${storeName}`;
                                                 onMouseEnter={(e) => { e.currentTarget.style.filter = 'brightness(0.95)'; }}
                                                 onMouseLeave={(e) => { e.currentTarget.style.filter = 'none'; }}
                                             >
-                                                <span className="material-icons" style={{ fontSize: '18px' }}>mail</span>
+                                                <Icon name="mail" className="material-icons" style={{ fontSize: 'var(--text-lg)' }}/>
                                             </button>
                                         </div>
                                     </td>
@@ -403,7 +404,7 @@ ${storeName}`;
                 </div>
             )}
             <div style={{ marginTop: 'var(--spacing-20)', padding: 'var(--spacing-16)', backgroundColor: 'var(--surface-container-low)', borderRadius: 'var(--radius-md)' }}>
-                <p style={{ marginTop: 0, color: 'var(--on-surface-variant)', fontSize: '0.875rem' }}>
+                <p style={{ marginTop: 0, color: 'var(--on-surface-variant)', fontSize: 'var(--text-sm)' }}>
                     <strong>Total Invoices:</strong> {filteredInvoices.length} / {salesLedger.length}
                 </p>
             </div>

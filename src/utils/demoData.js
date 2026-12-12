@@ -12,9 +12,9 @@ export const getRahulDummyData = () => {
         userId: 'rahul',
         password: 'rahul',
         name: 'Rahul Pahuja',
-        email: 'rahul@m1xpos.com',
+        email: 'rahul@mobile1xpos.com',
         phone: '+91-9988776655',
-        address: 'M1x Corporate Tower, Vijay Nagar, Indore, M.P. - 452010',
+        address: 'Mobile1x Corporate Tower, Vijay Nagar, Indore, M.P. - 452010',
         gstNumber: '23AAAAA1111A1Z1',
         logo: null,
         logoHeight: 50,
@@ -139,7 +139,7 @@ export const getRahulDummyData = () => {
         else if (tmpl.category === 'Accessories') subCategoryVal = 'Jeans'; // Maps apparel/accessories to Jeans for seeding
 
         const brands = {
-            'Apparel': 'M1x Apparel',
+            'Apparel': 'Mobile1x Apparel',
             'Footwear': 'AeroWalk',
             'Accessories': 'Apex Leather',
             'Electronics': 'GizmoPro',
@@ -350,7 +350,7 @@ export const getRahulDummyData = () => {
         fontFamily: "'Outfit', sans-serif",
         fontColor: '#1e3a8a',
         headerMessage: 'Composition Scheme - Tax Invoice',
-        footerMessage: 'Thank you for shopping at M1x!\nExchanges allowed within 7 days with tags.',
+        footerMessage: 'Thank you for shopping at Mobile1x POS!\nExchanges allowed within 7 days with tags.',
         columns: { sno: true, item: true, variants: true, rate: true, qty: true, amount: true },
         tableStyle: { borderWidth: 1, fontSize: 11, padding: 5 },
         customFields: [

@@ -63,7 +63,7 @@ export default function SalesAnalytics({ salesLedger }) {
     return (
         <div className="card">
             <h2>Sales Analytics</h2>
-            <div style={{ display: 'flex', gap: '15px', marginBottom: '20px' }}>
+            <div style={{ display: 'flex', gap: 'var(--spacing-16)', marginBottom: 'var(--spacing-20)' }}>
                 <select value={selectedSalesman} onChange={e => setSelectedSalesman(e.target.value)}>
                     <option value="">Select Salesman</option>
                     {uniqueSalesmen.map(s => <option key={s} value={s}>{s}</option>)}

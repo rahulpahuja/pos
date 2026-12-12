@@ -1,3 +1,4 @@
+import Icon from '../components/Icon';
 import React, { useState, useEffect, useRef } from 'react';
 import Chart from 'chart.js/auto';
 
@@ -102,8 +103,8 @@ export default function SalesLedger({ salesLedger }) {
                     <span>Total Invoices</span>
                 </div>
                 <div className="view-toggle">
-                    <button className={`view-btn ${ledgerView === 'table' ? 'active' : ''}`} onClick={() => setLedgerView('table')}><span className="material-icons">table_chart</span> Table View</button>
-                    <button className={`view-btn ${ledgerView === 'chart' ? 'active' : ''}`} onClick={() => setLedgerView('chart')}><span className="material-icons">bar_chart</span> Chart View</button>
+                    <button className={`view-btn ${ledgerView === 'table' ? 'active' : ''}`} onClick={() => setLedgerView('table')}><Icon name="table_chart" className="material-icons"/> Table View</button>
+                    <button className={`view-btn ${ledgerView === 'chart' ? 'active' : ''}`} onClick={() => setLedgerView('chart')}><Icon name="bar_chart" className="material-icons"/> Chart View</button>
                 </div>
             </div>
 
@@ -122,26 +123,26 @@ export default function SalesLedger({ salesLedger }) {
                         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 'var(--spacing-16)' }}>
                             {/* Search Invoice */}
                             <div>
-                                <label style={{ display: 'block', fontSize: '0.8125rem', fontWeight: '600', color: 'var(--on-surface-variant)', marginBottom: '6px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Search Invoice</label>
+                                <label style={{ display: 'block', fontSize: 'var(--text-sm)', fontWeight: '600', color: 'var(--on-surface-variant)', marginBottom: 'var(--spacing-8)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Search Invoice</label>
                                 <div style={{ position: 'relative' }}>
                                     <input 
                                         type="text" 
                                         placeholder="Invoice No..." 
                                         value={tableFilters.invoiceSearch} 
                                         onChange={(e) => setTableFilters(prev => ({ ...prev, invoiceSearch: e.target.value }))} 
-                                        style={{ width: '100%', padding: '10px 12px 10px 36px', backgroundColor: 'var(--surface-container-highest)', color: 'var(--on-surface)', border: '1px solid var(--outline-variant)', borderBottom: '2px solid var(--primary)', borderRadius: 'var(--radius-md) var(--radius-md) 0 0', fontSize: '0.9rem' }}
+                                        style={{ width: '100%', padding: 'var(--spacing-12) var(--spacing-12) var(--spacing-12) 36px', backgroundColor: 'var(--surface-container-highest)', color: 'var(--on-surface)', border: '1px solid var(--outline-variant)', borderBottom: '2px solid var(--primary)', borderRadius: 'var(--radius-md) var(--radius-md) 0 0', fontSize: 'var(--text-sm)' }}
                                     />
-                                    <span className="material-icons" style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', fontSize: '18px', color: 'var(--on-surface-variant)', opacity: 0.7 }}>search</span>
+                                    <Icon name="search" className="material-icons" style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', fontSize: 'var(--text-lg)', color: 'var(--on-surface-variant)', opacity: 0.7 }}/>
                                 </div>
                             </div>
 
                             {/* Customer Filter */}
                             <div>
-                                <label style={{ display: 'block', fontSize: '0.8125rem', fontWeight: '600', color: 'var(--on-surface-variant)', marginBottom: '6px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Customer</label>
+                                <label style={{ display: 'block', fontSize: 'var(--text-sm)', fontWeight: '600', color: 'var(--on-surface-variant)', marginBottom: 'var(--spacing-8)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Customer</label>
                                 <select 
                                     value={tableFilters.customer} 
                                     onChange={(e) => setTableFilters(prev => ({ ...prev, customer: e.target.value }))}
-                                    style={{ width: '100%', padding: '10px 12px', backgroundColor: 'var(--surface-container-highest)', color: 'var(--on-surface)', border: '1px solid var(--outline-variant)', borderBottom: '2px solid var(--primary)', borderRadius: 'var(--radius-md) var(--radius-md) 0 0', fontSize: '0.9rem', height: '42px', cursor: 'pointer' }}
+                                    style={{ width: '100%', padding: 'var(--spacing-12) var(--spacing-12)', backgroundColor: 'var(--surface-container-highest)', color: 'var(--on-surface)', border: '1px solid var(--outline-variant)', borderBottom: '2px solid var(--primary)', borderRadius: 'var(--radius-md) var(--radius-md) 0 0', fontSize: 'var(--text-sm)', height: '42px', cursor: 'pointer' }}
                                 >
                                     <option value="All">All Customers</option>
                                     {uniqueCustomers.map(cust => <option key={cust} value={cust}>{cust}</option>)}
@@ -150,11 +151,11 @@ export default function SalesLedger({ salesLedger }) {
 
                             {/* Referrer Filter */}
                             <div>
-                                <label style={{ display: 'block', fontSize: '0.8125rem', fontWeight: '600', color: 'var(--on-surface-variant)', marginBottom: '6px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Referred By</label>
+                                <label style={{ display: 'block', fontSize: 'var(--text-sm)', fontWeight: '600', color: 'var(--on-surface-variant)', marginBottom: 'var(--spacing-8)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Referred By</label>
                                 <select 
                                     value={tableFilters.referrer} 
                                     onChange={(e) => setTableFilters(prev => ({ ...prev, referrer: e.target.value }))}
-                                    style={{ width: '100%', padding: '10px 12px', backgroundColor: 'var(--surface-container-highest)', color: 'var(--on-surface)', border: '1px solid var(--outline-variant)', borderBottom: '2px solid var(--primary)', borderRadius: 'var(--radius-md) var(--radius-md) 0 0', fontSize: '0.9rem', height: '42px', cursor: 'pointer' }}
+                                    style={{ width: '100%', padding: 'var(--spacing-12) var(--spacing-12)', backgroundColor: 'var(--surface-container-highest)', color: 'var(--on-surface)', border: '1px solid var(--outline-variant)', borderBottom: '2px solid var(--primary)', borderRadius: 'var(--radius-md) var(--radius-md) 0 0', fontSize: 'var(--text-sm)', height: '42px', cursor: 'pointer' }}
                                 >
                                     <option value="All">All Referrers</option>
                                     {uniqueReferrers.map(ref => <option key={ref} value={ref}>{ref}</option>)}
@@ -163,42 +164,42 @@ export default function SalesLedger({ salesLedger }) {
 
                             {/* Date Range */}
                             <div>
-                                <label style={{ display: 'block', fontSize: '0.8125rem', fontWeight: '600', color: 'var(--on-surface-variant)', marginBottom: '6px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Date Range</label>
-                                <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
+                                <label style={{ display: 'block', fontSize: 'var(--text-sm)', fontWeight: '600', color: 'var(--on-surface-variant)', marginBottom: 'var(--spacing-8)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Date Range</label>
+                                <div style={{ display: 'flex', gap: 'var(--spacing-8)', alignItems: 'center' }}>
                                     <input 
                                         type="date" 
                                         value={tableFilters.dateFrom} 
                                         onChange={(e) => setTableFilters(prev => ({ ...prev, dateFrom: e.target.value }))} 
-                                        style={{ width: '100%', padding: '9px 8px', backgroundColor: 'var(--surface-container-highest)', color: 'var(--on-surface)', border: '1px solid var(--outline-variant)', borderBottom: '2px solid var(--primary)', borderRadius: 'var(--radius-md) var(--radius-md) 0 0', fontSize: '0.85rem' }} 
+                                        style={{ width: '100%', padding: '9px var(--spacing-8)', backgroundColor: 'var(--surface-container-highest)', color: 'var(--on-surface)', border: '1px solid var(--outline-variant)', borderBottom: '2px solid var(--primary)', borderRadius: 'var(--radius-md) var(--radius-md) 0 0', fontSize: 'var(--text-sm)' }} 
                                     />
-                                    <span style={{ color: 'var(--on-surface-variant)', fontSize: '0.8rem' }}>to</span>
+                                    <span style={{ color: 'var(--on-surface-variant)', fontSize: 'var(--text-xs)' }}>to</span>
                                     <input 
                                         type="date" 
                                         value={tableFilters.dateTo} 
                                         onChange={(e) => setTableFilters(prev => ({ ...prev, dateTo: e.target.value }))} 
-                                        style={{ width: '100%', padding: '9px 8px', backgroundColor: 'var(--surface-container-highest)', color: 'var(--on-surface)', border: '1px solid var(--outline-variant)', borderBottom: '2px solid var(--primary)', borderRadius: 'var(--radius-md) var(--radius-md) 0 0', fontSize: '0.85rem' }} 
+                                        style={{ width: '100%', padding: '9px var(--spacing-8)', backgroundColor: 'var(--surface-container-highest)', color: 'var(--on-surface)', border: '1px solid var(--outline-variant)', borderBottom: '2px solid var(--primary)', borderRadius: 'var(--radius-md) var(--radius-md) 0 0', fontSize: 'var(--text-sm)' }} 
                                     />
                                 </div>
                             </div>
 
                             {/* Amount Range */}
                             <div>
-                                <label style={{ display: 'block', fontSize: '0.8125rem', fontWeight: '600', color: 'var(--on-surface-variant)', marginBottom: '6px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Amount Range</label>
-                                <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
+                                <label style={{ display: 'block', fontSize: 'var(--text-sm)', fontWeight: '600', color: 'var(--on-surface-variant)', marginBottom: 'var(--spacing-8)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Amount Range</label>
+                                <div style={{ display: 'flex', gap: 'var(--spacing-8)', alignItems: 'center' }}>
                                     <input 
                                         type="number" 
                                         placeholder="Min ₹" 
                                         value={tableFilters.minAmount} 
                                         onChange={(e) => setTableFilters(prev => ({ ...prev, minAmount: e.target.value }))} 
-                                        style={{ width: '100%', padding: '10px 8px', backgroundColor: 'var(--surface-container-highest)', color: 'var(--on-surface)', border: '1px solid var(--outline-variant)', borderBottom: '2px solid var(--primary)', borderRadius: 'var(--radius-md) var(--radius-md) 0 0', fontSize: '0.85rem' }} 
+                                        style={{ width: '100%', padding: 'var(--spacing-12) var(--spacing-8)', backgroundColor: 'var(--surface-container-highest)', color: 'var(--on-surface)', border: '1px solid var(--outline-variant)', borderBottom: '2px solid var(--primary)', borderRadius: 'var(--radius-md) var(--radius-md) 0 0', fontSize: 'var(--text-sm)' }} 
                                     />
-                                    <span style={{ color: 'var(--on-surface-variant)', fontSize: '0.8rem' }}>to</span>
+                                    <span style={{ color: 'var(--on-surface-variant)', fontSize: 'var(--text-xs)' }}>to</span>
                                     <input 
                                         type="number" 
                                         placeholder="Max ₹" 
                                         value={tableFilters.maxAmount} 
                                         onChange={(e) => setTableFilters(prev => ({ ...prev, maxAmount: e.target.value }))} 
-                                        style={{ width: '100%', padding: '10px 8px', backgroundColor: 'var(--surface-container-highest)', color: 'var(--on-surface)', border: '1px solid var(--outline-variant)', borderBottom: '2px solid var(--primary)', borderRadius: 'var(--radius-md) var(--radius-md) 0 0', fontSize: '0.85rem' }} 
+                                        style={{ width: '100%', padding: 'var(--spacing-12) var(--spacing-8)', backgroundColor: 'var(--surface-container-highest)', color: 'var(--on-surface)', border: '1px solid var(--outline-variant)', borderBottom: '2px solid var(--primary)', borderRadius: 'var(--radius-md) var(--radius-md) 0 0', fontSize: 'var(--text-sm)' }} 
                                     />
                                 </div>
                             </div>
@@ -212,21 +213,21 @@ export default function SalesLedger({ salesLedger }) {
                                     style={{ 
                                         display: 'flex', 
                                         alignItems: 'center', 
-                                        gap: '4px', 
+                                        gap: 'var(--spacing-4)', 
                                         backgroundColor: 'transparent', 
                                         color: 'var(--error)', 
                                         border: '1px solid var(--error)', 
                                         borderRadius: 'var(--radius-md)', 
-                                        padding: '6px 12px', 
+                                        padding: 'var(--spacing-8) var(--spacing-12)', 
                                         cursor: 'pointer', 
                                         fontWeight: '600',
-                                        fontSize: '0.8rem',
+                                        fontSize: 'var(--text-xs)',
                                         transition: 'all 0.2s ease'
                                     }}
                                     onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--error-container)'; }}
                                     onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}
                                 >
-                                    <span className="material-icons" style={{ fontSize: '16px' }}>clear_all</span>
+                                    <Icon name="clear_all" className="material-icons" style={{ fontSize: 'var(--text-base)' }}/>
                                     Clear Filters
                                 </button>
                             </div>
@@ -238,29 +239,29 @@ export default function SalesLedger({ salesLedger }) {
                         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                             <thead style={{ backgroundColor: 'var(--primary-container)' }}>
                                 <tr>
-                                    <th style={{ padding: '12px', color: 'var(--on-primary-container)', textAlign: 'left' }}>Date</th>
-                                    <th style={{ padding: '12px', color: 'var(--on-primary-container)', textAlign: 'left' }}>Invoice No.</th>
-                                    <th style={{ padding: '12px', color: 'var(--on-primary-container)', textAlign: 'left' }}>Customer</th>
-                                    <th style={{ padding: '12px', color: 'var(--on-primary-container)', textAlign: 'left' }}>Referred By</th>
-                                    <th style={{ padding: '12px', color: 'var(--on-primary-container)', textAlign: 'left' }}>Items Sold</th>
-                                    <th style={{ padding: '12px', color: 'var(--on-primary-container)', textAlign: 'left' }}>Discount</th>
-                                    <th style={{ padding: '12px', color: 'var(--on-primary-container)', textAlign: 'right' }}>Grand Total</th>
-                                    <th style={{ padding: '12px', color: 'var(--on-primary-container)', textAlign: 'right' }}>Paid</th>
-                                    <th style={{ padding: '12px', color: 'var(--on-primary-container)', textAlign: 'right' }}>Due</th>
+                                    <th style={{ padding: 'var(--spacing-12)', color: 'var(--on-primary-container)', textAlign: 'left' }}>Date</th>
+                                    <th style={{ padding: 'var(--spacing-12)', color: 'var(--on-primary-container)', textAlign: 'left' }}>Invoice No.</th>
+                                    <th style={{ padding: 'var(--spacing-12)', color: 'var(--on-primary-container)', textAlign: 'left' }}>Customer</th>
+                                    <th style={{ padding: 'var(--spacing-12)', color: 'var(--on-primary-container)', textAlign: 'left' }}>Referred By</th>
+                                    <th style={{ padding: 'var(--spacing-12)', color: 'var(--on-primary-container)', textAlign: 'left' }}>Items Sold</th>
+                                    <th style={{ padding: 'var(--spacing-12)', color: 'var(--on-primary-container)', textAlign: 'left' }}>Discount</th>
+                                    <th style={{ padding: 'var(--spacing-12)', color: 'var(--on-primary-container)', textAlign: 'right' }}>Grand Total</th>
+                                    <th style={{ padding: 'var(--spacing-12)', color: 'var(--on-primary-container)', textAlign: 'right' }}>Paid</th>
+                                    <th style={{ padding: 'var(--spacing-12)', color: 'var(--on-primary-container)', textAlign: 'right' }}>Due</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {filterSalesLedger().map((sale, i) => (
                                     <tr key={i} style={{ borderBottom: '1px solid var(--outline-variant)' }}>
-                                        <td style={{ padding: '12px' }}>{new Date(sale.date).toLocaleString()}</td>
-                                        <td style={{ padding: '12px', fontFamily: 'monospace' }}>{sale.invoiceNo}</td>
-                                        <td style={{ padding: '12px' }}>{sale.customerName || <em style={{ opacity: 0.5 }}>Walk-in</em>}</td>
-                                        <td style={{ padding: '12px' }}>{sale.referrer || <em style={{ opacity: 0.5 }}>None</em>}</td>
-                                        <td style={{ padding: '12px' }}>{sale.items.reduce((sum, item) => sum + item.qty, 0)} items</td>
-                                        <td style={{ padding: '12px' }}>{sale.discountPercentage}%</td>
-                                        <td style={{ padding: '12px', fontWeight: '600', color: 'var(--primary)', textAlign: 'right' }}>₹{sale.grandTotal.toFixed(2)}</td>
-                                        <td style={{ padding: '12px', color: 'var(--on-surface)', textAlign: 'right' }}>₹{(sale.amountPaid !== undefined ? sale.amountPaid : sale.grandTotal).toFixed(2)}</td>
-                                        <td style={{ padding: '12px', color: (sale.balanceDue > 0 ? 'var(--error)' : 'var(--on-surface)'), fontWeight: sale.balanceDue > 0 ? '600' : 'normal', textAlign: 'right' }}>₹{(sale.balanceDue !== undefined ? sale.balanceDue : 0).toFixed(2)}</td>
+                                        <td style={{ padding: 'var(--spacing-12)' }}>{new Date(sale.date).toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</td>
+                                        <td style={{ padding: 'var(--spacing-12)', fontFamily: 'var(--font-mono)' }}>{sale.invoiceNo}</td>
+                                        <td style={{ padding: 'var(--spacing-12)' }}>{sale.customerName || <em style={{ opacity: 0.5 }}>Walk-in</em>}</td>
+                                        <td style={{ padding: 'var(--spacing-12)' }}>{sale.referrer || <em style={{ opacity: 0.5 }}>None</em>}</td>
+                                        <td style={{ padding: 'var(--spacing-12)' }}>{(n => `${n} ${n === 1 ? 'item' : 'items'}`)(sale.items.reduce((sum, item) => sum + item.qty, 0))}</td>
+                                        <td style={{ padding: 'var(--spacing-12)' }}>{sale.discountPercentage}%</td>
+                                        <td style={{ padding: 'var(--spacing-12)', fontWeight: '600', color: 'var(--primary)', textAlign: 'right' }}>₹{sale.grandTotal.toFixed(2)}</td>
+                                        <td style={{ padding: 'var(--spacing-12)', color: 'var(--on-surface)', textAlign: 'right' }}>₹{(sale.amountPaid !== undefined ? sale.amountPaid : sale.grandTotal).toFixed(2)}</td>
+                                        <td style={{ padding: 'var(--spacing-12)', color: (sale.balanceDue > 0 ? 'var(--error)' : 'var(--on-surface)'), fontWeight: sale.balanceDue > 0 ? '600' : 'normal', textAlign: 'right' }}>₹{(sale.balanceDue !== undefined ? sale.balanceDue : 0).toFixed(2)}</td>
                                     </tr>
                                 ))}
                             </tbody>
@@ -270,8 +271,8 @@ export default function SalesLedger({ salesLedger }) {
             )}
 
             {ledgerView === 'chart' && (
-                <div style={{ backgroundColor: 'var(--surface-container-low)', padding: '20px', borderRadius: 'var(--radius-lg)' }}>
-                    <div style={{ marginBottom: '20px', textAlign: 'center' }}>
+                <div style={{ backgroundColor: 'var(--surface-container-low)', padding: 'var(--spacing-20)', borderRadius: 'var(--radius-lg)' }}>
+                    <div style={{ marginBottom: 'var(--spacing-20)', textAlign: 'center' }}>
                         <select value={selectedPeriod} onChange={(e) => setSelectedPeriod(e.target.value)}>
                             <option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option><option value="yearly">Yearly</option>
                         </select>

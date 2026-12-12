@@ -1,0 +1,41 @@
+/* Theme variants. Unlayered + raised specificity so they beat Astryx --primary. Selectors also match .theme-preview for Settings previews. */
+html:root:root[data-theme="teal"],
+.theme-preview[data-theme="teal"] {
+    --primary: #006064;
+    --primary-container: #00838f;
+    --on-primary: #ffffff;
+    --on-primary-container: #e0f7fa;
+    --secondary: #f9a825;
+    --secondary-container: #fff9c4;
+    --secondary-fixed: #ffecb3;
+    --surface: #fffdf8;
+    --surface-container-low: #fcf4e8;
+    --surface-container-lowest: #ffffff;
+    --surface-container-high: #f7ead4;
+    --surface-container-highest: #f0debe;
+    --surface-variant: #e0f7fa;
+    --on-surface: #263238;
+    --on-surface-variant: #546e7a;
+    --outline-variant: #b0bec5;
+}
+
+html:root:root[data-theme="midnight"],
+.theme-preview[data-theme="midnight"] {
+    --primary: #90caf9;
+    --primary-container: #004c8c;
+    --on-primary: #000000;
+    --on-primary-container: #c3e8ff;
+    --secondary: #b0bec5;
+    --secondary-container: #455a64;
+    --secondary-fixed: #455a64;
+    --surface: #121212;
+    --surface-container-low: #1e1e1e;
+    --surface-container-lowest: #000000;
+    --surface-container-high: #2c2c2c;
+    --surface-container-highest: #383838;
+    --surface-variant: #424242;
+    --on-surface: #e3e3e3;
+    --on-surface-variant: #aaaaaa;
+    --outline-variant: #5c5c5c;
+    color-scheme: dark;
+}
