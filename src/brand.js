@@ -2,7 +2,7 @@
 export const BRAND = {
     name: 'Mobile1x POS',
     tagline: 'Inventory & Point of Sale',
-    appIcon: '/mobile1xpos-icon.svg',
+    appIcon: `${import.meta.env.BASE_URL}mobile1xpos-icon.svg`,
     navIcon: 'point_of_sale',
 };
 
